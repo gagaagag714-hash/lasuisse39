@@ -2490,5 +2490,49 @@ window.deleteAdminCar = async function(id) {
 
 window.addEventListener("DOMContentLoaded", loadCarsFromSheet);
 </script>
+    // 4. حماية تعديل الصور والهوية وحالة البيع بكلمة مرور المالك
+const ADMIN_PASS_LOCAL = "2026";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const fileInputs = document.querySelectorAll('#admin input[type="file"]');
+  fileInputs.forEach(input => {
+    input.addEventListener("click", function(e) {
+      const pass = prompt("منطقة محمية - أدخل كلمة مرور المالك لتعديل الصور:");
+      if (pass !== ADMIN_PASS_LOCAL) {
+        e.preventDefault();
+        alert("غير مسموح! كلمة المرور غير صحيحة.");
+      }
+    });
+  });
+});
+
+if (typeof window.saveBrandingSettings === "function") {
+  const originalSaveBranding = window.saveBrandingSettings;
+  window.saveBrandingSettings = function(e) {
+    if (e) e.preventDefault();
+    const pass = prompt("أدخل كلمة مرور المالك لحفظ تعديلات الصور والهوية:");
+    if (pass === ADMIN_PASS_LOCAL) {
+      originalSaveBranding(e);
+    } else {
+      alert("كلمة المرور غير صحيحة!");
+    }
+  };
+}
+
+window.toggleAdminCarSold = function(id) {
+  const pass = prompt("أدخل كلمة مرور المالك لتغيير حالة السيارة:");
+  if (pass !== ADMIN_PASS_LOCAL) {
+    alert("كلمة المرور غير صحيحة!");
+    return;
+  }
+  const car = state.cars.find(c => String(c.id) === String(id));
+  if (!car) return;
+  car.sold = !car.sold;
+  if (typeof saveToStorage === "function") saveToStorage();
+  if (typeof renderAdminLists === "function") renderAdminLists();
+  if (typeof renderHomePage === "function") renderHomePage();
+  if (typeof renderCatalog === "function") renderCatalog();
+  if (typeof showToast === "function") showToast("تم تحديث حالة السيارة بنجاح.", "info");
+};
 </body>
 </html>
