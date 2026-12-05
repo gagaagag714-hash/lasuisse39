@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض لاسويس للسيارات | Showroom La Suisse 39 - ولاية الوادي</title>
+    <!-- خطوط عربية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- أيقونات Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0D0E12',
+                            850: '#13151B',
+                            800: '#1A1D26',
+                            700: '#252936',
+                        },
+                        gold: {
+                            100: '#FBF5DC',
+                            200: '#F3E5AB',
+                            300: '#E6C86E',
+                            400: '#D4AF37',
+                            500: '#B8901E',
+                            600: '#926F11',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 10px 35px -5px rgba(212, 175, 55, 0.22)',
+                        'gold-border': '0 0 0 1px rgba(212, 175, 55, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070709;
+            color: #F4F4F6;
+            overflow-x: hidden;
+        }
+        /* تدرجات الذهب المعدني المصقول */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8218 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #E6C86E 0%, #D4AF37 55%, #B8901E 100%);
+        }
+        .bg-gold-gradient:hover {
+            background: linear-gradient(135deg, #F3E5AB 0%, #E6C86E 55%, #D4AF37 100%);
+        }
+        /* بطاقات زجاجية داكنة */
+        .glass-panel {
+            background: rgba(19, 21, 27, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .glass-gold {
+            background: linear-gradient(145deg, rgba(26, 29, 38, 0.9), rgba(13, 14, 18, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        /* انتقال الصفحات */
+        .page-view {
+            animation: pageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* شريط التمرير الفاخر */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #070709; }
+        ::-webkit-scrollbar-thumb { background: #2A2E3D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* تخصيص شريط السعر */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.12);
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+            border: 2px solid #070709;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-400 selection:text-obsidian-950 flex flex-col min-h-screen">
+
+    <!-- حاوية الإشعارات الفورية -->
+    <div id="toastContainer" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- الشريط العلوي المتكامل (Luxury Navigation Header)                     -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-xl border-b border-white/10">
+        <!-- شريط علوي مصغر للمعلومات السريعة -->
+        <div class="hidden lg:block bg-obsidian-900 border-b border-white/5 text-xs text-slate-400">
+            <div class="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <span class="flex items-center gap-1.5">
+                        <i class="ph-fill ph-map-pin text-gold-400"></i>
+                        <span id="topAddressText">ولاية الوادي، الجزائر (39)</span>
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <i class="ph-fill ph-clock text-gold-400"></i>
+                        <span>السبت - الخميس: 08:30 صباحاً – 07:00 مساءً</span>
+                    </span>
+                </div>
+                <div class="flex items-center gap-5">
+                    <a href="https://web.facebook.com/Chouroum.lasuisse39" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition flex items-center gap-1.5">
+                        <i class="ph-fill ph-facebook-logo text-sm text-gold-400"></i>
+                        <span>صفحتنا الرسمية على فيسبوك</span>
+                    </a>
+                    <span class="text-white/15">|</span>
+                    <a id="topPhoneLink" href="tel:0558934392" dir="ltr" class="font-bold text-gold-300 hover:text-gold-200 transition flex items-center gap-1.5">
+                        <span>0558 93 43 92</span>
+                        <i class="ph-fill ph-phone-call text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التنقل الرئيسي -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- شعار وهوية معرض لاسويس -->
+                <div onclick="navigateTo('home')" class="flex items-center gap-3.5 cursor-pointer group">
+                    <div id="headerLogoBox" class="w-12 h-12 rounded-2xl overflow-hidden bg-obsidian-800 border border-gold-400/40 flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform">
+                        <!-- شعار الدرع الملكي الافتراضي أو المرفوع -->
+                        <svg viewBox="0 0 100 100" class="w-10 h-10">
+                            <defs>
+                                <linearGradient id="shieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F3E5AB"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#926F11"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 6 L88 22 V52 C88 74 71 89 50 95 C29 89 12 74 12 52 V22 L50 6 Z" fill="#13151B" stroke="url(#shieldGold)" stroke-width="4"/>
+                            <text x="50" y="54" text-anchor="middle" fill="url(#shieldGold)" font-family="Cairo, sans-serif" font-weight="900" font-size="22">LS</text>
+                            <text x="50" y="74" text-anchor="middle" fill="#F3E5AB" font-family="Cairo, sans-serif" font-weight="800" font-size="13">39</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 id="headerBrandName" class="text-lg sm:text-xl font-black text-white tracking-tight group-hover:text-gold-300 transition">معرض لاسويس للسيارات</h1>
+                            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-black rounded bg-gold-400/15 text-gold-300 border border-gold-400/30">VIP 39</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-medium">Showroom La Suisse • بيع وشراء واستبدال</p>
+                    </div>
+                </div>
+
+                <!-- روابط الصفحات (Desktop Navigation) -->
+                <nav class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 p-1.5 rounded-2xl border border-white/10">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all">الرئيسية</button>
+                    <button onclick="navigateTo('catalog')" data-nav="catalog" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5">
+                        <span>معرض السيارات</span>
+                        <span id="navCarsCount" class="px-1.5 py-0.2 text-[10px] rounded-full bg-gold-400/20 text-gold-300">0</span>
+                    </button>
+                    <button onclick="navigateTo('sell')" data-nav="sell" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all">بع أو استبدل سيارتك</button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-xl text-sm font-bold transition-all">من نحن والموقع</button>
+                </nav>
+
+                <!-- أزرار الإدارة والاتصال -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-white/10 bg-obsidian-850 hover:border-gold-400/50 text-slate-200 transition">
+                        <i class="ph-bold ph-sliders text-gold-400 text-base"></i>
+                        <span class="hidden sm:inline">لوحة الإدارة</span>
+                    </button>
+
+                    <a id="headerWhatsappBtn" href="https://wa.me/213558934392" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gold-gradient text-obsidian-950 shadow-gold-glow transition transform hover:-translate-y-0.5">
+                        <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                        <span class="hidden md:inline">تواصل مباشر</span>
+                    </a>
+
+                    <!-- زر قائمة الهاتف -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-obsidian-850 border border-white/10 flex items-center justify-center text-gold-400">
+                        <i id="mobileMenuIcon" class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهاتف (Mobile Drawer) -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-obsidian-900 border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-white hover:bg-white/5 flex items-center gap-3">
+                <i class="ph-duotone ph-house text-gold-400 text-lg"></i>
+                <span>الصفحة الرئيسية</span>
+            </button>
+            <button onclick="navigateTo('catalog'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-white hover:bg-white/5 flex items-center gap-3">
+                <i class="ph-duotone ph-car-profile text-gold-400 text-lg"></i>
+                <span>معرض السيارات (الكتالوج الكامل)</span>
+            </button>
+            <button onclick="navigateTo('sell'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-white hover:bg-white/5 flex items-center gap-3">
+                <i class="ph-duotone ph-arrows-left-right text-gold-400 text-lg"></i>
+                <span>بع أو استبدل سيارتك</span>
+            </button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-white hover:bg-white/5 flex items-center gap-3">
+                <i class="ph-duotone ph-map-pin text-gold-400 text-lg"></i>
+                <span>من نحن وموقع المعرض بالوادي</span>
+            </button>
+            <button onclick="navigateTo('admin'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-gold-300 bg-gold-400/10 border border-gold-400/20 flex items-center gap-3">
+                <i class="ph-duotone ph-gear text-gold-400 text-lg"></i>
+                <span>لوحة تحكم صاحب المعرض وإضافة سيارة</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- الحاوية الرئيسية للصفحات المتعددة (Multi-Page Viewport)               -->
+    <!-- ===================================================================== -->
+    <main class="flex-1">
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 1: الرئيسية (HOME VIEW)                                    -->
+        <!-- ================================================================= -->
+        <section id="view-home" class="page-view">
+            <!-- واجهة الترحيب السينمائية (Cinematic Showroom Hero) -->
+            <div class="relative min-h-[82vh] flex items-center overflow-hidden border-b border-white/10">
+                <!-- صورة خلفية الصالة الفاخرة -->
+                <div class="absolute inset-0">
+                    <img id="heroBannerImg" src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1920&q=85" alt="معرض لاسويس للسيارات" class="w-full h-full object-cover opacity-35 scale-105 transition-transform duration-1000" onerror="this.style.display='none'">
+                    <div class="absolute inset-0 bg-gradient-to-l from-obsidian-950 via-obsidian-950/85 to-obsidian-950/40"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/60"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- النصوص الرئيسية -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-gold text-gold-300 text-xs sm:text-sm font-bold">
+                                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                                <span>المرجع الأول للسيارات الفاخرة والجديدة في ولاية الوادي</span>
+                            </div>
+
+                            <h2 class="text-4xl sm:text-6xl font-black leading-[1.15] tracking-tight text-white">
+                                فخامة الاختيار.. <br>
+                                <span class="text-gold-gradient">وثقة تليق بطموحك</span>
+                            </h2>
+
+                            <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                                مرحباً بكم في <strong class="text-white">معرض لاسويس للسيارات (Showroom La Suisse 39)</strong>. نقدم لكم نخبة السيارات الجديدة (0 كم) والمستعملة المفحوصة بدقة متناهية، مع ضمان الشفافية التامة وخدمة الاستبدال الفوري.
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button onclick="navigateTo('catalog')" class="px-7 py-4 rounded-2xl bg-gold-gradient text-obsidian-950 font-black text-sm sm:text-base shadow-gold-glow flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
+                                    <span>استكشف معرض السيارات</span>
+                                    <i class="ph-bold ph-arrow-left text-lg"></i>
+                                </button>
+                                <button onclick="navigateTo('sell')" class="px-7 py-4 rounded-2xl glass-panel hover:border-gold-400/50 text-white font-bold text-sm sm:text-base flex items-center gap-2.5 transition">
+                                    <i class="ph-duotone ph-handshake text-gold-400 text-xl"></i>
+                                    <span>بع أو استبدل سيارتك</span>
+                                </button>
+                            </div>
+
+                            <!-- أرقام الثقة -->
+                            <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 max-w-lg">
+                                <div>
+                                    <p id="heroStatCount" class="text-2xl sm:text-3xl font-black text-gold-400">+12</p>
+                                    <p class="text-xs text-slate-400 mt-1">سيارة جاهزة بالمعرض</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-black text-white">100%</p>
+                                    <p class="text-xs text-slate-400 mt-1">فحص الهيكل والوثائق</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl sm:text-3xl font-black text-gold-400">5.0 ★</p>
+                                    <p class="text-xs text-slate-400 mt-1">تقييم عملائنا بالوادي</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة البحث السريع التفاعلية (Quick Finder Box) -->
+                        <div class="lg:col-span-5">
+                            <div class="glass-gold rounded-3xl p-6 sm:p-8 shadow-2xl">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div>
+                                        <h3 class="text-xl font-black text-white">ابحث عن سيارتك الآن</h3>
+                                        <p class="text-xs text-slate-400 mt-0.5">انتقل مباشرة إلى النتائج المطابقة لميزانيتك</p>
+                                    </div>
+                                    <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/30 flex items-center justify-center text-gold-400">
+                                        <i class="ph-duotone ph-magnifying-glass text-2xl"></i>
+                                    </div>
+                                </div>
+
+                                <form onsubmit="handleQuickHeroSearch(event)" class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5">حالة السيارة</label>
+                                        <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-obsidian-950 border border-white/10">
+                                            <label class="cursor-pointer text-center">
+                                                <input type="radio" name="heroCond" value="all" checked class="peer hidden">
+                                                <span class="block py-2 rounded-lg text-xs font-bold text-slate-400 peer-checked:bg-gold-400 peer-checked:text-obsidian-950 transition">الكل</span>
+                                            </label>
+                                            <label class="cursor-pointer text-center">
+                                                <input type="radio" name="heroCond" value="new" class="peer hidden">
+                                                <span class="block py-2 rounded-lg text-xs font-bold text-slate-400 peer-checked:bg-gold-400 peer-checked:text-obsidian-950 transition">جديدة 0 كم</span>
+                                            </label>
+                                            <label class="cursor-pointer text-center">
+                                                <input type="radio" name="heroCond" value="used" class="peer hidden">
+                                                <span class="block py-2 rounded-lg text-xs font-bold text-slate-400 peer-checked:bg-gold-400 peer-checked:text-obsidian-950 transition">مستعملة</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5">الماركة المفضلة</label>
+                                        <select id="heroBrandSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                            <option value="all">جميع الماركات العالمية</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5">الميزانية القصوى (بالمليون سنتيم)</label>
+                                        <select id="heroPriceSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                            <option value="2000">جميع الأسعار</option>
+                                            <option value="350">أقل من 350 مليون</option>
+                                            <option value="500">أقل من 500 مليون</option>
+                                            <option value="750">أقل من 750 مليون</option>
+                                            <option value="1200">أقل من 1.2 مليار</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-gradient text-obsidian-950 font-black text-sm shadow-gold-glow transition flex items-center justify-center gap-2 mt-2">
+                                        <i class="ph-bold ph-funnel text-lg"></i>
+                                        <span>إظهار السيارات المطابقة</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط الماركات السريع -->
+            <div class="bg-obsidian-900 border-b border-white/5 py-6">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">تصفح سريع حسب العلامة التجارية</span>
+                        <button onclick="navigateTo('catalog')" class="text-xs font-bold text-gold-400 hover:underline">عرض الكل ←</button>
+                    </div>
+                    <div id="homeBrandsBar" class="flex items-center gap-3 overflow-x-auto pb-2">
+                        <!-- يُملأ ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم أحدث الوصولات الحصرية (أبرز 4 سيارات) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold text-gold-400 uppercase tracking-widest">تشكيلة مختارة بعناية</span>
+                        <h3 class="text-2xl sm:text-4xl font-black text-white mt-1">أحدث الوصولات في معرض لاسويس</h3>
+                    </div>
+                    <button onclick="navigateTo('catalog')" class="self-start sm:self-auto px-5 py-2.5 rounded-xl border border-gold-400/40 text-gold-300 hover:bg-gold-400 hover:text-obsidian-950 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                        <span>دخول المعرض الكامل</span>
+                        <i class="ph-bold ph-arrow-left"></i>
+                    </button>
+                </div>
+
+                <div id="featuredCarsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- أبرز 4 سيارات -->
+                </div>
+            </div>
+
+            <!-- قسم تجربة لاسويس الاستثنائية (4 ركائز) -->
+            <div class="bg-obsidian-900 border-y border-white/10 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-extrabold text-gold-400 uppercase tracking-widest">معايير النخبة</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white mt-2">لماذا يفضل عملاء الجنوب والوطن معرض لاسويس؟</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="glass-panel p-6 rounded-3xl hover:border-gold-400/40 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                                <i class="ph-duotone ph-shield-check text-2xl"></i>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-white mb-2">شفافية 00 صبيغة</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">نفحص كل سيارة بأجهزة قياس سماكة الطلاء الدقيقة ونصارح المشتري بكل تفصيل قبل الاتفاق.</p>
+                        </div>
+                        <div class="glass-panel p-6 rounded-3xl hover:border-gold-400/40 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                                <i class="ph-duotone ph-arrows-left-right text-2xl"></i>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-white mb-2">استبدال فوري وعادل</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">أحضر سيارتك القديمة واستبدلها بأي سيارة متوفرة في المعرض مع تقييم احترافي فوري.</p>
+                        </div>
+                        <div class="glass-panel p-6 rounded-3xl hover:border-gold-400/40 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                                <i class="ph-duotone ph-file-lock text-2xl"></i>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-white mb-2">ضمان الوثائق والترقيم</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">مراقبة إدارية صارمة للبطاقة الرمادية ومطابقة رقم الهيكل لضمان معاملة قانونية آمنة 100%.</p>
+                        </div>
+                        <div class="glass-panel p-6 rounded-3xl hover:border-gold-400/40 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                                <i class="ph-duotone ph-crown text-2xl"></i>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-white mb-2">استقبال VIP بالوادي</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">نرحب بزوارنا من جميع الولايات ونوفر تجربة معاينة مريحة واستشارة متخصصة لاختيار الأنسب.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بانر دعوة لبيع أو استبدال السيارة -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="glass-gold rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+                    <div class="max-w-xl relative z-10">
+                        <span class="px-3 py-1 rounded-full bg-gold-400/20 text-gold-300 text-xs font-bold">خدمة التقييم والشراء الفوري</span>
+                        <h3 class="text-2xl sm:text-4xl font-black text-white mt-3 mb-3">هل لديك سيارة نظيفة ترغب في بيعها؟</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">أرسل مواصفات سيارتك عبر استمارة التقييم الإلكترونية وسنتواصل معك لتحديد السعر وموعد المعاينة في معرض لاسويس.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 relative z-10 shrink-0">
+                        <button onclick="navigateTo('sell')" class="px-7 py-4 rounded-2xl bg-gold-gradient text-obsidian-950 font-black text-sm shadow-gold-glow transition">
+                            ابدأ تقييم سيارتك الآن
+                        </button>
+                        <button onclick="navigateTo('about')" class="px-6 py-4 rounded-2xl bg-obsidian-950/80 border border-white/15 text-white font-bold text-sm hover:border-gold-400/50 transition">
+                            موقع المعرض بالوادي
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 2: معرض السيارات الكامل (INVENTORY CATALOG PAGE)           -->
+        <!-- ================================================================= -->
+        <section id="view-catalog" class="page-view hidden">
+            <!-- ترويسة الصفحة -->
+            <div class="bg-obsidian-900 border-b border-white/10 py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                        <button onclick="navigateTo('home')" class="hover:text-gold-400">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-gold-400 font-bold">معرض السيارات</span>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl sm:text-4xl font-black text-white">كتالوج السيارات المتوفرة</h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">تصفح وقارن بين أحدث السيارات الجديدة والمستعملة في معرض لاسويس 39</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-slate-400">النتائج المعروضة: <strong id="catalogCountLabel" class="text-gold-400 text-base">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- الشريط الجانبي للفلاتر المتقدمة (Sticky Sidebar Filters) -->
+                    <aside class="lg:col-span-3 glass-panel rounded-3xl p-5 space-y-6 lg:sticky lg:top-24">
+                        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                                <i class="ph-bold ph-sliders-horizontal text-gold-400"></i>
+                                <span>تصفية متقدمة</span>
+                            </h3>
+                            <button onclick="resetCatalogFilters()" class="text-xs text-gold-400 hover:underline font-bold">إعادة ضبط</button>
+                        </div>
+
+                        <!-- بحث نصي -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">بحث بالاسم أو الموديل</label>
+                            <div class="relative">
+                                <i class="ph ph-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="catSearch" oninput="renderCatalog()" placeholder="مثال: Golf, Tiguan, Clio..." class="w-full pr-9 pl-3 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- الحالة -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">حالة السيارة</label>
+                            <div class="grid grid-cols-3 gap-1.5 bg-obsidian-950 p-1 rounded-xl border border-white/10">
+                                <button type="button" onclick="setCatCondition('all')" data-catcond="all" class="cat-cond-btn py-2 rounded-lg text-xs font-bold bg-gold-400 text-obsidian-950">الكل</button>
+                                <button type="button" onclick="setCatCondition('new')" data-catcond="new" class="cat-cond-btn py-2 rounded-lg text-xs font-bold text-slate-400">جديدة</button>
+                                <button type="button" onclick="setCatCondition('used')" data-catcond="used" class="cat-cond-btn py-2 rounded-lg text-xs font-bold text-slate-400">مستعملة</button>
+                            </div>
+                        </div>
+
+                        <!-- شريط السعر الأقصى بالمليون سنتيم -->
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <label class="font-bold text-slate-300">الحد الأقصى للسعر</label>
+                                <span id="catPriceValueLabel" class="font-black text-gold-400">2000 مليون</span>
+                            </div>
+                            <input type="range" id="catMaxPrice" min="150" max="2000" step="25" value="2000" oninput="updatePriceSliderLabel(); renderCatalog()" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                <span>150 مليون</span>
+                                <span>2000 مليون</span>
+                            </div>
+                        </div>
+
+                        <!-- الماركة -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">الماركة</label>
+                            <select id="catBrand" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white focus:border-gold-400 focus:outline-none">
+                                <option value="all">جميع الماركات</option>
+                            </select>
+                        </div>
+
+                        <!-- نوع الوقود -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">نوع المحرك والوقود</label>
+                            <select id="catFuel" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white focus:border-gold-400 focus:outline-none">
+                                <option value="all">الكل</option>
+                                <option value="بنزين">بنزين (Essence)</option>
+                                <option value="ديزل">ديزل (Diesel)</option>
+                                <option value="هجين">هجين (Hybrid)</option>
+                            </select>
+                        </div>
+
+                        <!-- علبة السرعة -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">علبة السرعة</label>
+                            <select id="catTrans" onchange="renderCatalog()" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white focus:border-gold-400 focus:outline-none">
+                                <option value="all">الكل</option>
+                                <option value="أوتوماتيك">أوتوماتيك</option>
+                                <option value="يدوي">يدوي</option>
+                            </select>
+                        </div>
+
+                        <!-- إخفاء المباعة -->
+                        <label class="flex items-center gap-2.5 cursor-pointer pt-2 border-t border-white/10">
+                            <input type="checkbox" id="catHideSold" onchange="renderCatalog()" class="w-4 h-4 rounded accent-gold-400">
+                            <span class="text-xs font-bold text-slate-300">إخفاء السيارات المباعة</span>
+                        </label>
+                    </aside>
+
+                    <!-- منطقة النتائج والترتيب -->
+                    <div class="lg:col-span-9 space-y-6">
+                        <!-- شريط الترتيب العلوي -->
+                        <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-2 text-xs text-slate-300">
+                                <i class="ph-bold ph-sort-ascending text-gold-400 text-base"></i>
+                                <span>ترتيب حسب:</span>
+                                <select id="catSort" onchange="renderCatalog()" class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-white/10 text-xs text-white font-bold focus:outline-none">
+                                    <option value="newest">الأحدث إضافة</option>
+                                    <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+                                    <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+                                    <option value="year-desc">سنة الصنع: الأحدث أولاً</option>
+                                </select>
+                            </div>
+
+                            <div class="text-xs text-slate-400 flex items-center gap-2">
+                                <i class="ph-duotone ph-scales text-gold-400 text-base"></i>
+                                <span>يمكنك تحديد حتى 3 سيارات للمقارنة بينها</span>
+                            </div>
+                        </div>
+
+                        <!-- شبكة السيارات -->
+                        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                            <!-- تُرسم البطاقات هنا -->
+                        </div>
+
+                        <!-- حالة عدم وجود نتائج -->
+                        <div id="catalogEmpty" class="hidden glass-panel rounded-3xl p-12 text-center">
+                            <i class="ph-duotone ph-car text-5xl text-slate-500 mb-3"></i>
+                            <h4 class="text-lg font-extrabold text-white mb-1">لا توجد سيارات تطابق معايير البحث</h4>
+                            <p class="text-xs text-slate-400 mb-5">حاول توسيع نطاق السعر أو إعادة ضبط الفلاتر لعرض جميع سيارات المعرض.</p>
+                            <button onclick="resetCatalogFilters()" class="px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian-950 text-xs font-black">عرض جميع السيارات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 3: صفحة تفاصيل السيارة المستقلة (VEHICLE SHOWCASE PAGE)     -->
+        <!-- ================================================================= -->
+        <section id="view-details" class="page-view hidden">
+            <div id="vehicleDetailsContainer">
+                <!-- يُحقن محتوى الصفحة الكاملة للسيارة المختارة هنا -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 4: بع أو استبدل سيارتك (SELL / TRADE-IN PAGE)             -->
+        <!-- ================================================================= -->
+        <section id="view-sell" class="page-view hidden">
+            <div class="bg-obsidian-900 border-b border-white/10 py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                        <button onclick="navigateTo('home')" class="hover:text-gold-400">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-gold-400 font-bold">بع أو استبدل سيارتك</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white">بيع أو استبدال سيارتك في معرض لاسويس</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">نشتري السيارات النظيفة نقداً أو نستبدلها لك بسيارة أحدث مع دفع الفارق</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- خطوات التقييم الثلاث -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="glass-panel p-6 rounded-3xl relative">
+                        <span class="text-4xl font-black text-gold-400/20 absolute top-4 left-5">01</span>
+                        <div class="w-11 h-11 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                            <i class="ph-duotone ph-note-pencil text-2xl"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-1.5">أرسل بيانات السيارة</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">املأ الاستمارة أدناه بمعلومات السيارة، العداد، وحالة الطلاء، لتصل فوراً إلى إدارة المعرض.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-3xl relative">
+                        <span class="text-4xl font-black text-gold-400/20 absolute top-4 left-5">02</span>
+                        <div class="w-11 h-11 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                            <i class="ph-duotone ph-magnifying-glass-plus text-2xl"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-1.5">المعاينة والفحص بالمعرض</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">نتصل بك لتحديد موعد زيارة المعرض في ولاية الوادي وإجراء فحص تقني شامل للهيكل والمحرك.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-3xl relative">
+                        <span class="text-4xl font-black text-gold-400/20 absolute top-4 left-5">03</span>
+                        <div class="w-11 h-11 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center mb-4">
+                            <i class="ph-duotone ph-money text-2xl"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-1.5">الدفع الفوري أو الاستبدال</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">تستلم مبلغ سيارتك فوراً أو تختار سيارة من صالة العرض وتدفع الفارق بكل سلاسة.</p>
+                    </div>
+                </div>
+
+                <!-- نموذج طلب التقييم -->
+                <div class="max-w-3xl mx-auto glass-gold rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <h3 class="text-xl sm:text-2xl font-black text-white mb-2">استمارة تقييم سيارة للبيع أو الاستبدال</h3>
+                    <p class="text-xs text-slate-400 mb-6">تُحفظ البيانات مباشرة في قاعدة بيانات المعرض وملف Google Sheets</p>
+
+                    <form id="sellPageForm" onsubmit="submitSellRequest(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الكامل *</label>
+                                <input type="text" name="sellerName" required placeholder="أدخل اسمك الكامل" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف (واتساب) *</label>
+                                <input type="tel" name="sellerPhone" required placeholder="05XX XX XX XX" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white text-right focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع العملية المطلوبة *</label>
+                                <select name="dealType" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                    <option value="بيع مباشر للمعرض">بيع مباشر للمعرض</option>
+                                    <option value="استبدال بسيارة من المعرض (Reprise)">استبدال بسيارة من المعرض (Reprise)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الولاية *</label>
+                                <input type="text" name="wilaya" value="39 - الوادي" required class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الماركة والموديل *</label>
+                                <input type="text" name="carModel" required placeholder="مثال: Volkswagen Golf 8 / Hyundai Tucson" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">سنة الصنع *</label>
+                                <input type="number" name="carYear" required min="2000" max="2027" placeholder="مثال: 2022" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">المسافة المقطوعة (كم) *</label>
+                                <input type="number" name="carMileage" required min="0" placeholder="مثال: 45000" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">حالة الطلاء والهيكل *</label>
+                                <select name="carPaint" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                    <option value="00 صبيغة (طلاء أصلي بالكامل)">00 صبيغة (طلاء أصلي بالكامل)</option>
+                                    <option value="روتوش خفيفة للنظافة">روتوش خفيفة للنظافة</option>
+                                    <option value="قطعة أو قطعتين مصبوغة">قطعة أو قطعتين مصبوغة</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">السعر المطلوب ومواصفات المحرك</label>
+                                <textarea name="notes" rows="3" placeholder="اذكر السعر المقترح بالمليون، نوع المحرك، وأي إضافات أخرى..." class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-gold-gradient text-obsidian-950 font-black text-sm sm:text-base shadow-gold-glow transition flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-paper-plane-tilt text-lg"></i>
+                            <span>إرسال طلب التقييم إلى معرض لاسويس</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 5: من نحن وموقع المعرض (ABOUT & CONTACT PAGE)              -->
+        <!-- ================================================================= -->
+        <section id="view-about" class="page-view hidden">
+            <div class="bg-obsidian-900 border-b border-white/10 py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                        <button onclick="navigateTo('home')" class="hover:text-gold-400">الرئيسية</button>
+                        <span>/</span>
+                        <span class="text-gold-400 font-bold">من نحن وتواصل معنا</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white">معرض لاسويس للسيارات • ولاية الوادي</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">تعرف على صالة العرض، هويتنا، وموقعنا الجغرافي الدقيق</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                <!-- بطاقة الهوية وصورة الشعار وصالة العرض -->
+                <div class="glass-gold rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <div id="aboutLogoContainer" class="w-48 h-48 rounded-3xl overflow-hidden bg-obsidian-950 border-2 border-gold-400/50 shadow-gold-glow flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 120 120" class="w-40 h-40">
+                                <defs>
+                                    <linearGradient id="shieldGoldLarge" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F3E5AB"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#926F11"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M60 8 L106 27 V62 C106 88 85 107 60 114 C35 107 14 88 14 62 V27 L60 8 Z" fill="#0D0E12" stroke="url(#shieldGoldLarge)" stroke-width="4.5"/>
+                                <circle cx="60" cy="48" r="22" fill="none" stroke="url(#shieldGoldLarge)" stroke-width="2"/>
+                                <text x="60" y="55" text-anchor="middle" fill="url(#shieldGoldLarge)" font-family="Cairo, sans-serif" font-weight="900" font-size="22">LA SUISSE</text>
+                                <text x="60" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="800" font-size="14">للسيارات 39</text>
+                                <text x="60" y="98" text-anchor="middle" fill="#D4AF37" font-size="11">★★★★★</text>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-black text-white">معرض لاسويس للسيارات</h3>
+                        <p class="text-xs text-gold-400 font-bold mt-1">Showroom La Suisse 39 • ولاية الوادي</p>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-5">
+                        <h3 class="text-2xl sm:text-3xl font-black text-white">اسم يرادف الثقة والمصداقية في عالم السيارات</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            انطلق <strong class="text-gold-300">معرض لاسويس للسيارات</strong> في قلب ولاية الوادي برؤية واضحة: توفير تجربة شراء وبيع سيارات راقية تقوم على الصراحة المطلقة في الفحص، انتقاء أفضل المركبات الجديدة والمستعملة، وتسهيل إجراءات الاستبدال ونقل الملكية لعملائنا الكرام.
+                        </p>
+
+                        <!-- بطاقات التواصل المباشر -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <a id="aboutPhoneCard" href="tel:0558934392" class="glass-panel p-4 rounded-2xl hover:border-gold-400/50 transition flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-phone-call text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">الهاتف المباشر لصاحب المعرض</span>
+                                    <strong id="aboutPhoneText" dir="ltr" class="text-lg font-black text-white">0558 93 43 92</strong>
+                                </div>
+                            </a>
+
+                            <a id="aboutWhatsappCard" href="https://wa.me/213558934392" target="_blank" rel="noopener noreferrer" class="glass-panel p-4 rounded-2xl hover:border-emerald-400/50 transition flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">تواصل فوري عبر واتساب</span>
+                                    <strong class="text-base font-black text-emerald-400">مراسلة المعرض الآن</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://web.facebook.com/Chouroum.lasuisse39" target="_blank" rel="noopener noreferrer" class="glass-panel p-4 rounded-2xl hover:border-sky-400/50 transition flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-facebook-logo text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">تابع جديد الوصولات يومياً</span>
+                                    <strong class="text-sm font-black text-white">Chouroum.lasuisse39</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://maps.app.goo.gl/ayWpuYuebaxqheF57" target="_blank" rel="noopener noreferrer" class="glass-panel p-4 rounded-2xl hover:border-gold-400/50 transition flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-navigation-arrow text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block">الموقع الجغرافي (GPS)</span>
+                                    <strong class="text-sm font-black text-gold-300">افتح المسار في خرائط جوجل</strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخريطة التفاعلية لولاية الوادي + صورة واجهة المعرض -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 glass-panel rounded-3xl overflow-hidden border border-white/10 flex flex-col">
+                        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <i class="ph-fill ph-map-pin text-gold-400 text-xl"></i>
+                                <h4 class="font-extrabold text-white text-sm sm:text-base">موقع معرض لاسويس للسيارات على الخريطة (الوادي)</h4>
+                            </div>
+                            <a href="https://maps.app.goo.gl/ayWpuYuebaxqheF57" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-gold-400 hover:underline">تكبير الخريطة ↗</a>
+                        </div>
+                        <div class="w-full h-80 sm:h-96 bg-obsidian-950 relative">
+                            <iframe
+                                title="خريطة معرض لاسويس للسيارات بالوادي"
+                                src="https://maps.google.com/maps?q=33.3538447,6.8623741&hl=ar&z=16&output=embed"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- صورة صالة العرض وساعات العمل -->
+                    <div class="lg:col-span-5 glass-panel rounded-3xl overflow-hidden border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="h-56 bg-obsidian-950 relative overflow-hidden">
+                                <img id="aboutShowroomImg" src="https://images.unsplash.com/photo-1562141961-b5d1855d7f30?auto=format&fit=crop&w=900&q=80" alt="صالة عرض لاسويس" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/13151B/D4AF37?text=Showroom+La+Suisse+39'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 right-4 px-3 py-1 rounded-lg bg-obsidian-950/80 border border-gold-400/30 text-gold-300 text-xs font-bold">صالة العرض الرئيسية - الوادي</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <h4 class="text-lg font-black text-white">أوقات استقبال الزوار</h4>
+                                <ul class="space-y-2.5 text-xs text-slate-300">
+                                    <li class="flex justify-between py-1.5 border-b border-white/5">
+                                        <span>السبت – الأربعاء</span>
+                                        <strong class="text-gold-300">08:30 صباحاً – 07:00 مساءً</strong>
+                                    </li>
+                                    <li class="flex justify-between py-1.5 border-b border-white/5">
+                                        <span>الخميس</span>
+                                        <strong class="text-gold-300">08:30 صباحاً – 05:00 مساءً</strong>
+                                    </li>
+                                    <li class="flex justify-between py-1.5">
+                                        <span>الجمعة</span>
+                                        <span class="text-slate-500">مغلق (متاح عبر الهاتف للحالات الخاصة)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <a href="https://maps.app.goo.gl/ayWpuYuebaxqheF57" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-gold-gradient text-obsidian-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-gold-glow">
+                                <i class="ph-bold ph-map-trifold text-lg"></i>
+                                <span>انطلق إلينا عبر GPS الآن</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- الصفحة 6: لوحة إدارة صاحب المعرض (OWNER ADMIN PORTAL)             -->
+        <!-- ================================================================= -->
+        <section id="view-admin" class="page-view hidden">
+            <div class="bg-obsidian-900 border-b border-white/10 py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-gold-400 font-bold mb-1">
+                            <i class="ph-fill ph-crown"></i>
+                            <span>بوابة الإدارة والتحكم</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">لوحة تحكم معرض لاسويس للسيارات</h2>
+                    </div>
+                    <!-- تبويبات لوحة الإدارة -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchAdminTab('add-car')" data-admintab="add-car" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-obsidian-950 transition">+ إضافة سيارة جديدة</button>
+                        <button onclick="switchAdminTab('manage-cars')" data-admintab="manage-cars" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-obsidian-850 text-slate-300 border border-white/10 transition">إدارة المخزون (<span id="adminStockCount">0</span>)</button>
+                        <button onclick="switchAdminTab('requests')" data-admintab="requests" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-obsidian-850 text-slate-300 border border-white/10 transition">الطلبات والعروض (<span id="adminReqCount">0</span>)</button>
+                        <button onclick="switchAdminTab('branding-sheets')" data-admintab="branding-sheets" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-obsidian-850 text-slate-300 border border-white/10 transition">الهوية و Google Sheets</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+                <!-- التبويب 1: ورقة إضافة سيارة جديدة -->
+                <div id="admin-panel-add-car" class="admin-panel max-w-4xl mx-auto glass-gold rounded-3xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+                        <div>
+                            <h3 class="text-xl font-black text-white">ورقة معلومات إضافة سيارة للمعرض</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">املأ البيانات أدناه لتظهر السيارة فوراً في الموقع وتُرسل تلقائياً إلى Google Sheets</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold">نشر فوري</span>
+                    </div>
+
+                    <form id="adminAddCarForm" onsubmit="handleAdminAddCar(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الماركة (Brand) *</label>
+                                <input type="text" name="brand" required placeholder="مثال: Volkswagen, Hyundai, Audi" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">الموديل والفئة *</label>
+                                <input type="text" name="model" required placeholder="مثال: Golf 8 GTD / Tucson N-Line" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">حالة السيارة *</label>
+                                <select name="condition" id="adminCarCond" onchange="if(this.value==='new') document.getElementById('adminCarMileage').value=0;" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white font-bold focus:border-gold-400 focus:outline-none">
+                                    <option value="new">جديدة (0 كم)</option>
+                                    <option value="used">مستعملة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">سنة الصنع *</label>
+                                <input type="number" name="year" required value="2025" min="1995" max="2027" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">السعر (بالمليون سنتيم) *</label>
+                                <input type="number" name="priceMillion" required min="50" step="1" placeholder="مثال: 485" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                <span class="text-[10px] text-gold-400">اكتب 485 لتظهر: 485 مليون سنتيم</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">العداد (كم) *</label>
+                                <input type="number" name="mileage" id="adminCarMileage" required value="0" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع الوقود *</label>
+                                <select name="fuel" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                    <option value="بنزين">بنزين (Essence)</option>
+                                    <option value="ديزل">ديزل (Diesel)</option>
+                                    <option value="هجين">هجين (Hybrid)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">علبة السرعة *</label>
+                                <select name="transmission" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                    <option value="أوتوماتيك">أوتوماتيك</option>
+                                    <option value="يدوي">يدوي</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">المحرك والقوة</label>
+                                <input type="text" name="engine" placeholder="مثال: 2.0 TDI 150ch" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">اللون</label>
+                                <input type="text" name="color" placeholder="مثال: أسود ملكي / أبيض" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">حالة الهيكل والصبغة *</label>
+                                <input type="text" name="paintCondition" value="00 صبيغة (طلاء أصلي 100%)" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- رفع صور السيارة -->
+                        <div class="p-4 rounded-2xl bg-obsidian-950 border border-dashed border-gold-400/35 space-y-3">
+                            <label class="block text-xs font-extrabold text-gold-300">صور السيارة الحقيقية (اختر من الهاتف/الحاسوب أو ضع رابطاً)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="file" id="adminCarFile" accept="image/*" onchange="compressAndPreviewCarImg(event)" class="text-xs text-slate-400 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-400 file:text-obsidian-950 cursor-pointer">
+                                <input type="url" name="imageUrl" id="adminCarUrl" oninput="if(this.value.startsWith('http')){ tempCarBase64=''; showAdminCarPreview(this.value); }" placeholder="أو رابط صورة مباشر https://..." class="px-3.5 py-2 rounded-xl bg-obsidian-900 border border-white/10 text-xs text-white focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div id="adminCarPreviewBox" class="hidden relative h-44 rounded-xl overflow-hidden border border-white/10">
+                                <img id="adminCarPreviewImg" src="" alt="معاينة" class="w-full h-full object-cover">
+                                <button type="button" onclick="clearAdminCarPreview()" class="absolute top-2 left-2 px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">حذف</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">المواصفات والتجهيزات الإضافية</label>
+                            <textarea name="description" rows="2" placeholder="سقف بانورامي، شاشة لمس، كاميرا خلفية، مقاعد جلد..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-gold-gradient text-obsidian-950 font-black text-sm sm:text-base shadow-gold-glow transition flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-plus-circle text-xl"></i>
+                            <span>حفظ ونشر السيارة في المعرض</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- التبويب 2: إدارة المخزون الحالي -->
+                <div id="admin-panel-manage-cars" class="admin-panel hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-black text-white">إدارة السيارات المعروضة حالياً</h3>
+                        <button onclick="exportCarsCSV()" class="px-4 py-2 rounded-xl bg-obsidian-850 border border-gold-400/30 text-gold-300 text-xs font-bold hover:bg-gold-400 hover:text-obsidian-950 transition flex items-center gap-1.5">
+                            <i class="ph-bold ph-download-simple"></i>
+                            <span>تصدير المخزون CSV</span>
+                        </button>
+                    </div>
+                    <div id="adminInventoryList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- قائمة إدارة السيارات -->
+                    </div>
+                </div>
+
+                <!-- التبويب 3: طلبات العملاء وعروض البيع -->
+                <div id="admin-panel-requests" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                            <i class="ph-duotone ph-calendar-check text-gold-400 text-xl"></i>
+                            <span>طلبات المعاينة والشراء</span>
+                        </h3>
+                        <div id="adminLeadsContainer" class="space-y-3"></div>
+                    </div>
+                    <div class="glass-panel rounded-3xl p-6">
+                        <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                            <i class="ph-duotone ph-handshake text-gold-400 text-xl"></i>
+                            <span>عروض بيع واستبدال السيارات</span>
+                        </h3>
+                        <div id="adminSellContainer" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- التبويب 4: الهوية والصور والربط مع Google Sheets -->
+                <div id="admin-panel-branding-sheets" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- تخصيص الشعار وصورة المعرض -->
+                    <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-5">
+                        <h3 class="text-lg font-black text-white border-b border-white/10 pb-3">صور وهوية معرض لاسويس</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">رفع صورة شعار المعرض الرسمي (Logo)</label>
+                            <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'logo')" class="w-full text-xs text-slate-400 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:font-bold file:bg-gold-400 file:text-obsidian-950">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">رفع صورة واجهة صالة العرض (Showroom Photo)</label>
+                            <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'banner')" class="w-full text-xs text-slate-400 file:ml-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:font-bold file:bg-gold-400 file:text-obsidian-950">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الهاتف والواتساب</label>
+                            <input type="text" id="adminPhoneInput" value="0558 93 43 92" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white text-right">
+                        </div>
+                        <button onclick="saveBrandSettings()" class="w-full py-3 rounded-xl bg-gold-gradient text-obsidian-950 font-black text-xs">حفظ إعدادات الهوية</button>
+                    </div>
+
+                    <!-- إعدادات Google Sheets المضبوطة بدون أخطاء CORS -->
+                    <div class="lg:col-span-7 glass-gold rounded-3xl p-6 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <h3 class="text-lg font-black text-white">الربط المباشر مع Google Sheets</h3>
+                                <p class="text-xs text-slate-400">محدّث بصيغة text/plain لتجاوز قيود المتصفح وضمان وصول البيانات</p>
+                            </div>
+                            <span id="sheetsBadgeStatus" class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-300">غير مربوط</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">رابط Google Apps Script Web App (ينتهي بـ /exec)</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="adminWebhookInput" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white focus:border-gold-400 focus:outline-none">
+                                <button onclick="saveGoogleWebhook()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">حفظ وربط</button>
+                                <button onclick="testGoogleSheetConnection()" class="px-4 py-2.5 rounded-xl bg-obsidian-800 border border-gold-400/40 text-gold-300 text-xs font-bold shrink-0">اختبار الإرسال</button>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-300 bg-obsidian-950/80 p-4 rounded-2xl border border-white/10 space-y-1.5">
+                            <p class="font-bold text-gold-400">خطوات تفعيل الربط بنجاح في حسابك Google:</p>
+                            <p>1. افتح ملف Google Sheet ← <strong>Extensions</strong> ← <strong>Apps Script</strong> والصق الكود أدناه.</p>
+                            <p>2. اضغط <strong>Deploy</strong> ← <strong>New deployment</strong> ← اختر <strong>Web app</strong>.</p>
+                            <p>3. اجعل <strong>Execute as: Me</strong> و <strong>Who has access: Anyone</strong> (مهم جداً).</p>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-slate-300">كود Google Apps Script الجاهز:</span>
+                                <button onclick="copyScriptToClipboard()" class="px-3 py-1 rounded-lg bg-gold-400/20 text-gold-300 text-xs font-bold hover:bg-gold-400 hover:text-obsidian-950 transition">نسخ الكود</button>
+                            </div>
+                            <pre id="gsCodeSnippet" dir="ltr" class="bg-obsidian-950 text-emerald-400 p-4 rounded-2xl text-[11px] overflow-x-auto font-mono border border-white/10 leading-relaxed">function doPost(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var payload = JSON.parse(e.postData.contents);
+    var sheetName = payload.sheet || "المخزون";
+    var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+    if (sheet.getLastRow() === 0 && payload.headers) {
+      sheet.appendRow(payload.headers);
+    }
+    sheet.appendRow(payload.row);
+    return ContentService.createTextOutput(JSON.stringify({status: "ok"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({status: "error", msg: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- شريط المقارنة العائم + نافذة مقارنة السيارات (Car Comparison)         -->
+    <!-- ===================================================================== -->
+    <div id="compareFloatingBar" class="hidden fixed bottom-6 right-6 z-40 glass-gold rounded-2xl p-3.5 shadow-2xl flex items-center gap-4">
+        <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-gold-400 text-obsidian-950 font-black text-sm flex items-center justify-center" id="compareCountBadge">0</span>
+            <span class="text-xs font-bold text-white">سيارات محددة للمقارنة</span>
+        </div>
+        <button onclick="openCompareModal()" class="px-4 py-2 rounded-xl bg-gold-gradient text-obsidian-950 text-xs font-black">قارن الآن</button>
+        <button onclick="clearCompareList()" class="text-xs text-slate-400 hover:text-white px-2">مسح</button>
+    </div>
+
+    <div id="compareModal" class="hidden fixed inset-0 z-50 bg-obsidian-950/85 backdrop-blur-md overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="glass-gold rounded-3xl max-w-5xl w-full p-6 sm:p-8 relative">
+                <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+                    <h3 class="text-xl font-black text-white">مقارنة المواصفات والأسعار</h3>
+                    <button onclick="document.getElementById('compareModal').classList.add('hidden')" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white">
+                        <i class="ph-bold ph-x"></i>
+                    </button>
+                </div>
+                <div id="compareTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- التذييل الفاخر (Luxury Footer)                                        -->
+    <!-- ===================================================================== -->
+    <footer class="bg-obsidian-950 border-t border-white/10 pt-14 pb-8 text-slate-400 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-400 font-black">LS</div>
+                        <span class="text-lg font-black text-white">معرض لاسويس للسيارات</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        وجهتكم الموثوقة لبيع وشراء واستبدال السيارات الجديدة والمستعملة في ولاية الوادي. نلتزم بأعلى معايير الشفافية والفحص التقني.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><button onclick="navigateTo('home')" class="hover:text-gold-400 transition">الصفحة الرئيسية</button></li>
+                        <li><button onclick="navigateTo('catalog')" class="hover:text-gold-400 transition">تصفح معرض السيارات</button></li>
+                        <li><button onclick="navigateTo('sell')" class="hover:text-gold-400 transition">بع أو استبدل سيارتك</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">موقع المعرض بالوادي</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-white mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li class="flex items-center gap-2">
+                            <i class="ph-fill ph-phone text-gold-400"></i>
+                            <a href="tel:0558934392" dir="ltr" class="hover:text-white font-bold">0558 93 43 92</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-fill ph-map-pin text-gold-400"></i>
+                            <span>ولاية الوادي (39)، الجزائر</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-fill ph-facebook-logo text-gold-400"></i>
+                            <a href="https://web.facebook.com/Chouroum.lasuisse39" target="_blank" rel="noopener noreferrer" class="hover:text-white">Chouroum.lasuisse39</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-white mb-4">إدارة المعرض</h4>
+                    <p class="text-xs text-slate-400 mb-3">هل أنت صاحب المعرض؟ أضف سيارات جديدة أو تابع طلبات العملاء.</p>
+                    <button onclick="navigateTo('admin')" class="px-4 py-2.5 rounded-xl bg-obsidian-850 border border-gold-400/30 text-gold-300 text-xs font-bold hover:bg-gold-400 hover:text-obsidian-950 transition">
+                        دخول لوحة الإدارة
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 معرض لاسويس للسيارات (Showroom La Suisse 39) - جميع الحقوق محفوظة.</p>
+                <p>ولاية الوادي • الجزائر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- منطق التطبيق الكامل (Multi-Page Router, State, Google Sheets)         -->
+    <!-- ===================================================================== -->
+    <script>
+        // المخزون الافتراضي الواقعي للسوق الجزائري (الأسعار بالمليون سنتيم)
+        const INITIAL_CARS = [
+            {
+                id: 'ls-101',
+                brand: 'Volkswagen',
+                model: 'Golf 8 R-Line TDI',
+                condition: 'used',
+                year: 2022,
+                priceMillion: 565,
+                mileage: 44000,
+                fuel: 'ديزل',
+                transmission: 'أوتوماتيك',
+                engine: '2.0 TDI • 150 حصان',
+                color: 'أسود ملكي',
+                paintCondition: '00 صبيغة (طلاء أصلي بالكامل)',
+                sold: false,
+                images: [
+                    'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1100&q=85',
+                    'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85'
+                ],
+                description: 'سيارة بحالة الوكالة، محرك ديزل اقتصادي وقوي، علبة سرعة DSG7، سقف بانورامي، إضاءة محيطية 30 لون، شاشة لمس كبيرة مع نظام ملاحة.'
+            },
+            {
+                id: 'ls-102',
+                brand: 'Hyundai',
+                model: 'Tucson N-Line',
+                condition: 'new',
+                year: 2025,
+                priceMillion: 670,
+                mileage: 0,
+                fuel: 'بنزين',
+                transmission: 'أوتوماتيك',
+                engine: '1.6 T-GDi • 180 حصان',
+                color: 'رمادي ناردو',
+                paintCondition: 'جديدة 0 كم (ضمان الوكيل)',
+                sold: false,
+                images: [
+                    'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1100&q=85',
+                    'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1100&q=85'
+                ],
+                description: 'النسخة الرياضية N-Line الجديدة كلياً 0 كم، سقف بانورامي، كاميرا 360 درجة، مقاعد جلد وألكانتارا مع تبريد وتدفئة.'
+            },
+            {
+                id: 'ls-103',
+                brand: 'Mercedes-Benz',
+                model: 'Class A 200 AMG',
+                condition: 'used',
+                year: 2021,
+                priceMillion: 740,
+                mileage: 52000,
+                fuel: 'بنزين',
+                transmission: 'أوتوماتيك',
+                engine: '1.3 Turbo • 163 حصان',
+                color: 'أبيض لؤلؤي',
+                paintCondition: '00 صبيغة (فحص شامل)',
+                sold: false,
+                images: [
+                    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1100&q=85',
+                    'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1100&q=85'
+                ],
+                description: 'باقة AMG الداخلية والخارجية الكاملة، شاشة MBUX مزدوجة، أضواء Multibeam LED، وحساسات ركن ذاتية.'
+            },
+            {
+                id: 'ls-104',
+                brand: 'Kia',
+                model: 'Sportage GT-Line Hybrid',
+                condition: 'new',
+                year: 2025,
+                priceMillion: 695,
+                mileage: 0,
+                fuel: 'هجين',
+                transmission: 'أوتوماتيك',
+                engine: '1.6 Hybrid • 230 حصان',
+                color: 'رمادي معدني',
+                paintCondition: 'جديدة 0 كم (جاهزة للتسليم)',
+                sold: false,
+                images: [
+                    'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1100&q=85'
+                ],
+                description: 'سيارة SUV هجينة تجمع بين القوة والاقتصاد في الوقود، شاشة منحنية بانورامية، ونظام صوتي Harman Kardon.'
+            },
+            {
+                id: 'ls-105',
+                brand: 'Renault',
+                model: 'Clio 5 RS Line',
+                condition: 'used',
+                year: 2022,
+                priceMillion: 375,
+                mileage: 39000,
+                fuel: 'بنزين',
+                transmission: 'أوتوماتيك',
+                engine: '1.3 TCe • 140 حصان',
+                color: 'أزرق رياضي',
+                paintCondition: '00 صبيغة (نظافة استثنائية)',
+                sold: false,
+                images: [
+                    'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1100&q=85'
+                ],
+                description: 'سيارة شبابية اقتصادية وسريعة، مقاعد رياضية RS، كاميرا خلفية، وأضواء Full LED.'
+            },
+            {
+                id: 'ls-106',
+                brand: 'Audi',
+                model: 'Q3 Sportback S-Line',
+                condition: 'used',
+                year: 2021,
+                priceMillion: 860,
+                mileage: 48000,
+                fuel: 'ديزل',
+                transmission: 'أوتوماتيك',
+                engine: '2.0 TDI Quattro • 150 حصان',
+                color: 'أسود ميتاليك',
+                paintCondition: 'طلاء أصلي بالكامل',
+                sold: true,
+                images: [
+                    'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1100&q=85'
+                ],
+                description: 'دفع رباعي Quattro، تصميم كوبيه رياضي، عدادات رقمية Virtual Cockpit، وصندوق خلفي كهربائي.'
+            }
+        ];
+
+        // حالة التطبيق العامة
+        let state = {
+            cars: [],
+            leads: [],
+            sellRequests: [],
+            compareIds: [],
+            currentPage: 'home',
+            selectedCarId: null,
+            catCondition: 'all',
+            webhookUrl: '',
+            brandSettings: {
+                phone: '0558 93 43 92',
+                logoBase64: '',
+                bannerBase64: ''
+            }
+        };
+
+        let tempCarBase64 = '';
+
+        // تهيئة التطبيق عند التحميل
+        window.onload = function () {
+            loadFromStorage();
+            applyBrandAssets();
+            populateBrandSelectors();
+            renderHomePage();
+            renderCatalog();
+            renderAdminLists();
+
+            // دعم التنقل عبر الرابط (Hash Routing)
+            const initialHash = window.location.hash.replace('#', '');
+            if (['home', 'catalog', 'sell', 'about', 'admin'].includes(initialHash)) {
+                navigateTo(initialHash, false);
+            } else {
+                navigateTo('home', false);
+            }
+        };
+
+        // قراءة البيانات من LocalStorage
+        function loadFromStorage() {
+            try {
+                const savedCars = localStorage.getItem('lasuisse_cars_v2');
+                state.cars = savedCars ? JSON.parse(savedCars) : [...INITIAL_CARS];
+
+                const savedLeads = localStorage.getItem('lasuisse_leads_v2');
+                state.leads = savedLeads ? JSON.parse(savedLeads) : [];
+
+                const savedSell = localStorage.getItem('lasuisse_sell_v2');
+                state.sellRequests = savedSell ? JSON.parse(savedSell) : [];
+
+                state.webhookUrl = localStorage.getItem('lasuisse_webhook_v2') || '';
+                document.getElementById('adminWebhookInput').value = state.webhookUrl;
+                updateWebhookBadge();
+
+                const savedBrand = localStorage.getItem('lasuisse_brand_v2');
+                if (savedBrand) {
+                    state.brandSettings = { ...state.brandSettings, ...JSON.parse(savedBrand) };
+                    document.getElementById('adminPhoneInput').value = state.brandSettings.phone;
+                }
+            } catch (e) {
+                state.cars = [...INITIAL_CARS];
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem('lasuisse_cars_v2', JSON.stringify(state.cars));
+                localStorage.setItem('lasuisse_leads_v2', JSON.stringify(state.leads));
+                localStorage.setItem('lasuisse_sell_v2', JSON.stringify(state.sellRequests));
+                localStorage.setItem('lasuisse_brand_v2', JSON.stringify(state.brandSettings));
+            } catch (e) {
+                showToast('تنبيه: الذاكرة المحلية ممتلئة، يفضل استخدام روابط صور خارجية.', 'error');
+            }
+        }
+
+        // =====================================================================
+        // نظام التنقل متعدد الصفحات (Multi-Page Navigation Router)
+        // =====================================================================
+        function navigateTo(pageId, updateHash = true) {
+            state.currentPage = pageId;
+
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+
+            // إظهار الصفحة المطلوبة
+            const target = document.getElementById(`view-${pageId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // تحديث حالة أزرار القائمة العلوية
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('bg-gold-400', 'text-obsidian-950');
+                    btn.classList.remove('text-slate-300', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-gold-400', 'text-obsidian-950');
+                    btn.classList.add('text-slate-300', 'hover:text-white');
+                }
+            });
+
+            if (updateHash) {
+                history.replaceState(null, '', `#${pageId}`);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pageId === 'home') renderHomePage();
+            if (pageId === 'catalog') renderCatalog();
+            if (pageId === 'admin') renderAdminLists();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // تنسيق السعر بالمليون سنتيم
+        function formatMillionPrice(million) {
+            return `${Number(million).toLocaleString('ar-DZ')} مليون`;
+        }
+
+        // =====================================================================
+        // الصفحة الرئيسية: عرض الماركات وأحدث 4 سيارات
+        // =====================================================================
+        function renderHomePage() {
+            const availableCars = state.cars.filter(c => !c.sold);
+            document.getElementById('navCarsCount').textContent = availableCars.length;
+            document.getElementById('heroStatCount').textContent = `+${availableCars.length}`;
+
+            // شريط الماركات
+            const brands = [...new Set(state.cars.map(c => c.brand))];
+            const brandsBar = document.getElementById('homeBrandsBar');
+            brandsBar.innerHTML = brands.map(brand => `
+                <button onclick="filterCatalogByBrand('${brand}')" class="px-5 py-2.5 rounded-2xl glass-panel hover:border-gold-400/60 text-xs sm:text-sm font-extrabold text-white whitespace-nowrap transition flex items-center gap-2">
+                    <i class="ph-fill ph-car text-gold-400"></i>
+                    <span>${brand}</span>
+                </button>
+            `).join('');
+
+            // أحدث 4 سيارات
+            const featuredGrid = document.getElementById('featuredCarsGrid');
+            const featured = state.cars.slice(0, 4);
+            featuredGrid.innerHTML = featured.map(car => buildCarCardHTML(car)).join('');
+        }
+
+        function handleQuickHeroSearch(e) {
+            e.preventDefault();
+            const cond = document.querySelector('input[name="heroCond"]:checked').value;
+            const brand = document.getElementById('heroBrandSelect').value;
+            const maxPrice = document.getElementById('heroPriceSelect').value;
+
+            setCatCondition(cond, false);
+            document.getElementById('catBrand').value = brand;
+            document.getElementById('catMaxPrice').value = maxPrice;
+            updatePriceSliderLabel();
+            navigateTo('catalog');
+        }
+
+        function filterCatalogByBrand(brand) {
+            resetCatalogFilters(false);
+            document.getElementById('catBrand').value = brand;
+            navigateTo('catalog');
+        }
+
+        // =====================================================================
+        // صفحة معرض السيارات (Catalog & Filters)
+        // =====================================================================
+        function populateBrandSelectors() {
+            const brands = [...new Set(state.cars.map(c => c.brand))].sort();
+            ['heroBrandSelect', 'catBrand'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                const prev = sel.value;
+                sel.innerHTML = `<option value="all">${id === 'heroBrandSelect' ? 'جميع الماركات العالمية' : 'جميع الماركات'}</option>`;
+                brands.forEach(b => {
+                    const opt = document.createElement('option');
+                    opt.value = b;
+                    opt.textContent = b;
+                    sel.appendChild(opt);
+                });
+                if (brands.includes(prev)) sel.value = prev;
+            });
+        }
+
+        function setCatCondition(cond, triggerRender = true) {
+            state.catCondition = cond;
+            document.querySelectorAll('.cat-cond-btn').forEach(btn => {
+                if (btn.dataset.catcond === cond) {
+                    btn.className = 'cat-cond-btn py-2 rounded-lg text-xs font-bold bg-gold-400 text-obsidian-950 transition';
+                } else {
+                    btn.className = 'cat-cond-btn py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                }
+            });
+            if (triggerRender) renderCatalog();
+        }
+
+        function updatePriceSliderLabel() {
+            const val = document.getElementById('catMaxPrice').value;
+            document.getElementById('catPriceValueLabel').textContent = val >= 2000 ? 'بدون حد' : `${val} مليون`;
+        }
+
+        function resetCatalogFilters(triggerRender = true) {
+            document.getElementById('catSearch').value = '';
+            document.getElementById('catBrand').value = 'all';
+            document.getElementById('catFuel').value = 'all';
+            document.getElementById('catTrans').value = 'all';
+            document.getElementById('catMaxPrice').value = 2000;
+            document.getElementById('catHideSold').checked = false;
+            updatePriceSliderLabel();
+            setCatCondition('all', triggerRender);
+        }
+
+        function renderCatalog() {
+            const search = document.getElementById('catSearch').value.trim().toLowerCase();
+            const brand = document.getElementById('catBrand').value;
+            const fuel = document.getElementById('catFuel').value;
+            const trans = document.getElementById('catTrans').value;
+            const maxPrice = Number(document.getElementById('catMaxPrice').value);
+            const hideSold = document.getElementById('catHideSold').checked;
+            const sortBy = document.getElementById('catSort').value;
+
+            let filtered = state.cars.filter(car => {
+                if (state.catCondition !== 'all' && car.condition !== state.catCondition) return false;
+                if (brand !== 'all' && car.brand !== brand) return false;
+                if (fuel !== 'all' && car.fuel !== fuel) return false;
+                if (trans !== 'all' && car.transmission !== trans) return false;
+                if (maxPrice < 2000 && Number(car.priceMillion) > maxPrice) return false;
+                if (hideSold && car.sold) return false;
+                if (search) {
+                    const text = `${car.brand} ${car.model} ${car.year} ${car.description || ''}`.toLowerCase();
+                    if (!text.includes(search)) return false;
+                }
+                return true;
+            });
+
+            // الترتيب
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.priceMillion - b.priceMillion);
+            if (sortBy === 'price-desc') filtered.sort((a, b) => b.priceMillion - a.priceMillion);
+            if (sortBy === 'year-desc') filtered.sort((a, b) => b.year - a.year);
+
+            document.getElementById('catalogCountLabel').textContent = filtered.length;
+            const grid = document.getElementById('catalogGrid');
+            const empty = document.getElementById('catalogEmpty');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(car => buildCarCardHTML(car)).join('');
+            }
+        }
+
+        // بناء بطاقة السيارة الفاخرة
+        function buildCarCardHTML(car) {
+            const mainImg = (car.images && car.images[0]) || car.image || `https://placehold.co/800x500/13151B/D4AF37?text=${encodeURIComponent(car.brand)}`;
+            const isCompared = state.compareIds.includes(car.id);
+
+            const statusBadge = car.sold
+                ? `<span class="px-3 py-1 rounded-full text-[11px] font-black bg-rose-600 text-white shadow-lg">مباعة</span>`
+                : car.condition === 'new'
+                    ? `<span class="px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500 text-obsidian-950 shadow-lg">جديدة 0 كم</span>`
+                    : `<span class="px-3 py-1 rounded-full text-[11px] font-black bg-gold-400 text-obsidian-950 shadow-lg">مستعملة</span>`;
+
+            return `
+                <article onclick="openVehiclePage('${car.id}')" class="glass-panel rounded-3xl overflow-hidden hover:border-gold-400/50 transition-all duration-300 group cursor-pointer flex flex-col justify-between hover:-translate-y-1.5">
+                    <div>
+                        <div class="relative h-52 bg-obsidian-950 overflow-hidden">
+                            <img src="${mainImg}" alt="${car.brand} ${car.model}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${car.sold ? 'grayscale opacity-60' : ''}" onerror="this.src='https://placehold.co/800x500/13151B/D4AF37?text=${encodeURIComponent(car.brand + ' ' + car.model)}'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent"></div>
+                            
+                            <div class="absolute top-3 right-3 flex items-center gap-2">
+                                ${statusBadge}
+                            </div>
+
+                            <!-- زر المقارنة -->
+                            <button type="button" onclick="event.stopPropagation(); toggleCompareCar('${car.id}')" title="إضافة للمقارنة" class="absolute top-3 left-3 w-8 h-8 rounded-xl backdrop-blur-md border flex items-center justify-center transition ${isCompared ? 'bg-gold-400 text-obsidian-950 border-gold-400' : 'bg-obsidian-950/70 text-white border-white/15 hover:border-gold-400'}">
+                                <i class="ph-bold ph-scales text-sm"></i>
+                            </button>
+
+                            <div class="absolute bottom-3 right-4 left-4 flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] font-extrabold text-gold-400 uppercase tracking-wider">${car.brand}</span>
+                                    <h4 class="text-base font-black text-white leading-tight">${car.model}</h4>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-obsidian-950/90 border border-white/10 text-xs font-extrabold text-slate-200">${car.year}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex items-baseline justify-between mb-4">
+                                <span class="text-xl font-black text-gold-gradient">${formatMillionPrice(car.priceMillion)}</span>
+                                <span class="text-[11px] text-slate-400">${car.paintCondition || 'مفحوصة'}</span>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 py-2.5 px-2 rounded-2xl bg-obsidian-950/80 border border-white/5 text-center text-[11px]">
+                                <div>
+                                    <span class="text-slate-500 block">العداد</span>
+                                    <strong class="text-slate-200 font-bold">${Number(car.mileage).toLocaleString()} كم</strong>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <span class="text-slate-500 block">الوقود</span>
+                                    <strong class="text-slate-200 font-bold">${car.fuel}</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block">العلبة</span>
+                                    <strong class="text-slate-200 font-bold">${car.transmission}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5">
+                        <div class="w-full py-2.5 rounded-xl bg-white/5 group-hover:bg-gold-400 group-hover:text-obsidian-950 text-gold-300 text-xs font-extrabold transition flex items-center justify-center gap-2">
+                            <span>معاينة التفاصيل الكاملة</span>
+                            <i class="ph-bold ph-arrow-left"></i>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =====================================================================
+        // الصفحة 3: صفحة تفاصيل السيارة المستقلة (Full Vehicle Showcase Page)
+        // =====================================================================
+        function openVehiclePage(carId) {
+            const car = state.cars.find(c => c.id === carId);
+            if (!car) return;
+            state.selectedCarId = carId;
+
+            const images = (car.images && car.images.length > 0) ? car.images : [car.image || `https://placehold.co/1000x600/13151B/D4AF37?text=${encodeURIComponent(car.brand)}`];
+            const cleanPhone = state.brandSettings.phone.replace(/\D/g, '').replace(/^0/, '213');
+            const waMessage = encodeURIComponent(`السلام عليكم معرض لاسويس للسيارات، أستفسر حول سيارة ${car.brand} ${car.model} (${car.year}) بسعر ${formatMillionPrice(car.priceMillion)}.`);
+            const waUrl = `https://wa.me/${cleanPhone}?text=${waMessage}`;
+
+            // سيارات مشابهة
+            const similarCars = state.cars.filter(c => c.id !== car.id).slice(0, 3);
+
+            const container = document.getElementById('vehicleDetailsContainer');
+            container.innerHTML = `
+                <!-- شريط التنقل الفرعي -->
+                <div class="bg-obsidian-900 border-b border-white/10 py-5">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <button onclick="navigateTo('home')" class="hover:text-gold-400">الرئيسية</button>
+                            <span>/</span>
+                            <button onclick="navigateTo('catalog')" class="hover:text-gold-400">معرض السيارات</button>
+                            <span>/</span>
+                            <span class="text-gold-400 font-bold">${car.brand} ${car.model}</span>
+                        </div>
+                        <button onclick="navigateTo('catalog')" class="px-4 py-2 rounded-xl bg-obsidian-850 border border-white/10 text-xs font-bold text-white hover:border-gold-400/50 flex items-center gap-2">
+                            <i class="ph-bold ph-arrow-right"></i>
+                            <span>العودة إلى الكتالوج</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- العمود الأيمن: معرض الصور + المواصفات + حاسبة الدفعة -->
+                        <div class="lg:col-span-7 space-y-8">
+                            <!-- معرض الصور التفاعلي -->
+                            <div class="glass-panel rounded-3xl overflow-hidden p-3">
+                                <div class="relative h-72 sm:h-[420px] rounded-2xl overflow-hidden bg-obsidian-950">
+                                    <img id="showcaseMainImg" src="${images[0]}" alt="${car.brand} ${car.model}" class="w-full h-full object-cover transition-all duration-300" onerror="this.src='https://placehold.co/1000x600/13151B/D4AF37?text=${encodeURIComponent(car.brand)}'">
+                                    <div class="absolute top-4 right-4 flex gap-2">
+                                        <span class="px-3.5 py-1.5 rounded-full text-xs font-black ${car.sold ? 'bg-rose-600 text-white' : car.condition === 'new' ? 'bg-emerald-500 text-obsidian-950' : 'bg-gold-400 text-obsidian-950'}">
+                                            ${car.sold ? 'مباعة' : car.condition === 'new' ? 'جديدة 0 كم' : 'مستعملة مفحوصة'}
+                                        </span>
+                                    </div>
+                                </div>
+                                ${images.length > 1 ? `
+                                    <div class="flex gap-3 mt-3 overflow-x-auto pb-1">
+                                        ${images.map((img, idx) => `
+                                            <button onclick="document.getElementById('showcaseMainImg').src='${img}'" class="w-24 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-gold-400 focus:border-gold-400 shrink-0 transition">
+                                                <img src="${img}" class="w-full h-full object-cover">
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- البطاقة التقنية -->
+                            <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+                                <div>
+                                    <h3 class="text-lg font-black text-white mb-2">الوصف والتجهيزات</h3>
+                                    <p class="text-sm text-slate-300 leading-relaxed">${car.description || 'سيارة مفحوصة بالكامل في معرض لاسويس للسيارات بالوادي.'}</p>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs font-extrabold text-gold-400 uppercase tracking-wider mb-3">البطاقة التقنية المفصلة</h4>
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 text-xs">
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">الماركة والموديل</span>
+                                            <strong class="text-white font-bold">${car.brand} ${car.model}</strong>
+                                        </div>
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">سنة الصنع</span>
+                                            <strong class="text-white font-bold">${car.year}</strong>
+                                        </div>
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">المسافة المقطوعة</span>
+                                            <strong class="text-white font-bold">${Number(car.mileage).toLocaleString()} كم</strong>
+                                        </div>
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">نوع الوقود</span>
+                                            <strong class="text-white font-bold">${car.fuel}</strong>
+                                        </div>
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">علبة السرعة</span>
+                                            <strong class="text-white font-bold">${car.transmission}</strong>
+                                        </div>
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">المحرك</span>
+                                            <strong class="text-white font-bold">${car.engine || 'قياسي'}</strong>
+                                        </div>
+                                        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/5">
+                                            <span class="text-slate-500 block mb-1">اللون</span>
+                                            <strong class="text-white font-bold">${car.color || 'غير محدد'}</strong>
+                                        </div>
+                                        <div class="sm:col-span-2 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                                            <span class="text-emerald-400 block mb-1">تقرير الفحص والطلاء</span>
+                                            <strong class="text-emerald-200 font-bold">${car.paintCondition || 'مفحوصة ومضمونة'}</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- حاسبة الاستبدال / الفارق التفاعلية -->
+                            <div class="glass-panel rounded-3xl p-6 sm:p-8">
+                                <h4 class="text-base font-black text-white mb-1 flex items-center gap-2">
+                                    <i class="ph-duotone ph-calculator text-gold-400 text-xl"></i>
+                                    <span>حاسبة الاستبدال (Reprise) التقديرية</span>
+                                </h4>
+                                <p class="text-xs text-slate-400 mb-4">أدخل القيمة التقديرية لسيارتك الحالية لمعرفة الفارق التقريبي</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1">قيمة سيارتك الحالية (بالمليون سنتيم)</label>
+                                        <input type="number" id="tradeInValueInput" value="250" min="0" max="${car.priceMillion}" oninput="calcTradeInDiff(${car.priceMillion})" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-obsidian-950 border border-gold-400/30 text-center">
+                                        <span class="text-xs text-slate-400 block">الفارق المتبقي للدفع</span>
+                                        <strong id="tradeInDiffResult" class="text-xl font-black text-gold-400">${Math.max(0, car.priceMillion - 250)} مليون</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العمود الأيسر: السعر، التواصل المباشر، واستمارة حجز المعاينة -->
+                        <div class="lg:col-span-5 glass-gold rounded-3xl p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
+                            <div>
+                                <span class="text-xs font-extrabold text-gold-400 uppercase tracking-wider">${car.brand} • ${car.year}</span>
+                                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">${car.model}</h2>
+                                <div class="mt-4 pt-4 border-t border-white/10 flex items-baseline justify-between">
+                                    <span class="text-xs text-slate-400">السعر المعروض:</span>
+                                    <span class="text-3xl font-black text-gold-gradient">${formatMillionPrice(car.priceMillion)}</span>
+                                </div>
+                            </div>
+
+                            <!-- أزرار التواصل الفوري -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg">
+                                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                                    <span>واتساب مباشر</span>
+                                </a>
+                                <a href="tel:${state.brandSettings.phone.replace(/\s/g, '')}" class="py-3.5 px-4 rounded-2xl bg-obsidian-950 border border-gold-400/40 hover:bg-gold-400 hover:text-obsidian-950 text-gold-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                    <i class="ph-fill ph-phone-call text-xl"></i>
+                                    <span dir="ltr">${state.brandSettings.phone}</span>
+                                </a>
+                            </div>
+
+                            <!-- نموذج حجز معاينة السيارة -->
+                            <div class="pt-5 border-t border-white/10">
+                                <h3 class="text-base font-black text-white mb-1">احجز موعد معاينة في المعرض</h3>
+                                <p class="text-xs text-slate-400 mb-4">سجل بياناتك وسيقوم فريق معرض لاسويس بالاتصال بك فوراً</p>
+
+                                <form onsubmit="submitCarInquiry(event, '${car.brand} ${car.model} (${car.year})')" class="space-y-3.5">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الكامل *</label>
+                                        <input type="text" name="leadName" required placeholder="أدخل اسمك" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف *</label>
+                                        <input type="tel" name="leadPhone" required placeholder="05XX XX XX XX" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white text-right focus:border-gold-400 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1">ملاحظة أو استفسار</label>
+                                        <textarea name="leadNote" rows="2" placeholder="أرغب في معاينة السيارة في المعرض بالوادي..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:border-gold-400 focus:outline-none"></textarea>
+                                    </div>
+                                    <button type="submit" ${car.sold ? 'disabled' : ''} class="w-full py-3.5 rounded-xl bg-gold-gradient disabled:opacity-40 text-obsidian-950 font-black text-sm shadow-gold-glow transition flex items-center justify-center gap-2">
+                                        <i class="ph-bold ph-calendar-check text-lg"></i>
+                                        <span>${car.sold ? 'عذراً، هذه السيارة مباعة' : 'تأكيد طلب المعاينة'}</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قسم سيارات مشابهة -->
+                    <div class="pt-10 border-t border-white/10">
+                        <h3 class="text-xl font-black text-white mb-6">سيارات أخرى قد تهمك في المعرض</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            ${similarCars.map(c => buildCarCardHTML(c)).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            navigateTo('details', false);
+        }
+
+        function calcTradeInDiff(carPrice) {
+            const val = Number(document.getElementById('tradeInValueInput').value) || 0;
+            const diff = Math.max(0, carPrice - val);
+            document.getElementById('tradeInDiffResult').textContent = `${diff.toLocaleString('ar-DZ')} مليون`;
+        }
+
+        // =====================================================================
+        // إرسال الطلبات والربط السليم مع Google Sheets (CORS-Safe)
+        // =====================================================================
+        function submitCarInquiry(e, carTitle) {
+            e.preventDefault();
+            const form = e.target;
+            const lead = {
+                id: 'lead-' + Date.now(),
+                date: new Date().toLocaleString('ar-DZ'),
+                name: form.leadName.value.trim(),
+                phone: form.leadPhone.value.trim(),
+                car: carTitle,
+                note: form.leadNote.value.trim()
+            };
+            state.leads.unshift(lead);
+            saveToStorage();
+
+            sendPayloadToGoogleSheet(
+                'طلبات_المعاينة',
+                ['التاريخ', 'الاسم', 'الهاتف', 'السيارة', 'ملاحظات'],
+                [lead.date, lead.name, lead.phone, lead.car, lead.note]
+            );
+
+            form.reset();
+            showToast('تم إرسال طلب المعاينة بنجاح! سيتصل بك فريق معرض لاسويس قريباً.', 'success');
+        }
+
+        function submitSellRequest(e) {
+            e.preventDefault();
+            const form = e.target;
+            const req = {
+                id: 'sell-' + Date.now(),
+                date: new Date().toLocaleString('ar-DZ'),
+                name: form.sellerName.value.trim(),
+                phone: form.sellerPhone.value.trim(),
+                dealType: form.dealType.value,
+                wilaya: form.wilaya.value.trim(),
+                carModel: form.carModel.value.trim(),
+                year: form.carYear.value,
+                mileage: form.carMileage.value,
+                paint: form.carPaint.value,
+                notes: form.notes.value.trim()
+            };
+            state.sellRequests.unshift(req);
+            saveToStorage();
+
+            sendPayloadToGoogleSheet(
+                'عروض_البيع_والاستبدال',
+                ['التاريخ', 'الاسم', 'الهاتف', 'العملية', 'الولاية', 'السيارة', 'السنة', 'العداد', 'الطلاء', 'ملاحظات'],
+                [req.date, req.name, req.phone, req.dealType, req.wilaya, req.carModel, req.year, req.mileage, req.paint, req.notes]
+            );
+
+            form.reset();
+            showToast('تم إرسال استمارة سيارتك بنجاح! سنقوم بتقييمها والتواصل معك.', 'success');
+        }
+
+        // دالة الإرسال المضمونة لـ Google Apps Script
+        async function sendPayloadToGoogleSheet(sheetName, headers, row) {
+            if (!state.webhookUrl) return;
+            try {
+                await fetch(state.webhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ sheet: sheetName, headers, row })
+                });
+            } catch (err) {
+                console.error('Google Sheets Sync Error:', err);
+            }
+        }
+
+        // =====================================================================
+        // نظام مقارنة السيارات (Car Comparison)
+        // =====================================================================
+        function toggleCompareCar(carId) {
+            const idx = state.compareIds.indexOf(carId);
+            if (idx > -1) {
+                state.compareIds.splice(idx, 1);
+            } else {
+                if (state.compareIds.length >= 3) {
+                    showToast('يمكنك مقارنة 3 سيارات كحد أقصى في نفس الوقت.', 'error');
+                    return;
+                }
+                state.compareIds.push(carId);
+            }
+            updateCompareBar();
+            if (state.currentPage === 'catalog') renderCatalog();
+            if (state.currentPage === 'home') renderHomePage();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById('compareFloatingBar');
+            const badge = document.getElementById('compareCountBadge');
+            badge.textContent = state.compareIds.length;
+            if (state.compareIds.length > 0) {
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function clearCompareList() {
+            state.compareIds = [];
+            updateCompareBar();
+            if (state.currentPage === 'catalog') renderCatalog();
+            if (state.currentPage === 'home') renderHomePage();
+        }
+
+        function openCompareModal() {
+            const selected = state.cars.filter(c => state.compareIds.includes(c.id));
+            if (selected.length === 0) return;
+
+            const rows = [
+                { label: 'السعر', fn: c => `<strong class="text-gold-400 text-base">${formatMillionPrice(c.priceMillion)}</strong>` },
+                { label: 'الحالة', fn: c => c.condition === 'new' ? 'جديدة 0 كم' : 'مستعملة' },
+                { label: 'سنة الصنع', fn: c => c.year },
+                { label: 'المسافة المقطوعة', fn: c => `${Number(c.mileage).toLocaleString()} كم` },
+                { label: 'الوقود', fn: c => c.fuel },
+                { label: 'علبة السرعة', fn: c => c.transmission },
+                { label: 'المحرك', fn: c => c.engine || '-' },
+                { label: 'حالة الطلاء', fn: c => c.paintCondition || '-' }
+            ];
+
+            const html = `
+                <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/10">
+                            <th class="p-3 text-slate-400 font-bold">المواصفة</th>
+                            ${selected.map(c => `
+                                <th class="p-3 text-white font-black">
+                                    <img src="${(c.images && c.images[0]) || c.image}" class="w-full h-28 object-cover rounded-xl mb-2">
+                                    <span>${c.brand} ${c.model}</span>
+                                </th>
+                            `).join('')}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows.map(r => `
+                            <tr class="border-b border-white/5">
+                                <td class="p-3 text-slate-400 font-bold">${r.label}</td>
+                                ${selected.map(c => `<td class="p-3 text-slate-200">${r.fn(c)}</td>`).join('')}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('compareTableContainer').innerHTML = html;
+            document.getElementById('compareModal').classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // لوحة إدارة صاحب المعرض (Admin Portal Functions)
+        // =====================================================================
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.admintab === tabName) {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-obsidian-950 transition';
+                } else {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-obsidian-850 text-slate-300 border border-white/10 transition';
+                }
+            });
+            renderAdminLists();
+        }
+
+        function compressAndPreviewCarImg(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 850;
+                    const scale = maxW / img.width;
+                    canvas.width = maxW;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    tempCarBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    showAdminCarPreview(tempCarBase64);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showAdminCarPreview(src) {
+            document.getElementById('adminCarPreviewImg').src = src;
+            document.getElementById('adminCarPreviewBox').classList.remove('hidden');
+        }
+
+        function clearAdminCarPreview() {
+            tempCarBase64 = '';
+            document.getElementById('adminCarFile').value = '';
+            document.getElementById('adminCarUrl').value = '';
+            document.getElementById('adminCarPreviewBox').classList.add('hidden');
+        }
+
+        function handleAdminAddCar(e) {
+            e.preventDefault();
+            const form = e.target;
+            const brand = form.brand.value.trim();
+            const model = form.model.value.trim();
+            const condition = form.condition.value;
+            const year = Number(form.year.value);
+            const priceMillion = Number(form.priceMillion.value);
+            const mileage = Number(form.mileage.value);
+            const fuel = form.fuel.value;
+            const transmission = form.transmission.value;
+            const engine = form.engine.value.trim();
+            const color = form.color.value.trim();
+            const paintCondition = form.paintCondition.value.trim();
+            const description = form.description.value.trim();
+            const urlVal = form.imageUrl.value.trim();
+
+            const finalImg = tempCarBase64 || urlVal || `https://placehold.co/900x550/13151B/D4AF37?text=${encodeURIComponent(brand + ' ' + model)}`;
+
+            const newCar = {
+                id: 'ls-' + Date.now(),
+                brand,
+                model,
+                condition,
+                year,
+                priceMillion,
+                mileage,
+                fuel,
+                transmission,
+                engine,
+                color,
+                paintCondition,
+                description,
+                sold: false,
+                images: [finalImg]
+            };
+
+            state.cars.unshift(newCar);
+            saveToStorage();
+            populateBrandSelectors();
+            renderHomePage();
+            renderCatalog();
+            renderAdminLists();
+
+            // إرسال البيانات النصية إلى Google Sheets
+            sendPayloadToGoogleSheet(
+                'المخزون',
+                ['التاريخ', 'الماركة', 'الموديل', 'الحالة', 'السنة', 'السعر (مليون)', 'العداد', 'الوقود', 'العلبة', 'الطلاء'],
+                [new Date().toLocaleString('ar-DZ'), brand, model, condition === 'new' ? 'جديدة' : 'مستعملة', year, priceMillion, mileage, fuel, transmission, paintCondition]
+            );
+
+            form.reset();
+            clearAdminCarPreview();
+            showToast(`تم نشر "${brand} ${model}" في معرض لاسويس بنجاح!`, 'success');
+        }
+
+        function renderAdminLists() {
+            document.getElementById('adminStockCount').textContent = state.cars.length;
+            document.getElementById('adminReqCount').textContent = state.leads.length + state.sellRequests.length;
+
+            // قائمة إدارة السيارات
+            const invList = document.getElementById('adminInventoryList');
+            invList.innerHTML = state.cars.map(car => `
+                <div class="glass-panel p-4 rounded-2xl flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <img src="${(car.images && car.images[0]) || car.image}" class="w-20 h-16 rounded-xl object-cover bg-obsidian-950">
+                        <div>
+                            <h4 class="text-sm font-black text-white">${car.brand} ${car.model} (${car.year})</h4>
+                            <p class="text-xs text-gold-400 font-bold">${formatMillionPrice(car.priceMillion)} • ${car.sold ? '<span class="text-rose-400">مباعة</span>' : '<span class="text-emerald-400">متوفرة</span>'}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleAdminCarSold('${car.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${car.sold ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                            ${car.sold ? 'إرجاع للعرض' : 'تحديد كمباعة'}
+                        </button>
+                        <button onclick="deleteAdminCar('${car.id}')" class="p-2 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // طلبات المعاينة
+            const leadsBox = document.getElementById('adminLeadsContainer');
+            leadsBox.innerHTML = state.leads.length === 0
+                ? '<p class="text-xs text-slate-500 text-center py-6">لا توجد طلبات معاينة حتى الآن.</p>'
+                : state.leads.map(l => `
+                    <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <strong class="text-xs font-black text-white block">${l.name} — <span class="text-gold-400">${l.car}</span></strong>
+                            <span class="text-[11px] text-slate-400">${l.phone} • ${l.date}</span>
+                            ${l.note ? `<p class="text-[11px] text-slate-300 mt-1">${l.note}</p>` : ''}
+                        </div>
+                        <a href="https://wa.me/${l.phone.replace(/\D/g, '').replace(/^0/, '213')}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">واتساب</a>
+                    </div>
+                `).join('');
+
+            // عروض البيع
+            const sellBox = document.getElementById('adminSellContainer');
+            sellBox.innerHTML = state.sellRequests.length === 0
+                ? '<p class="text-xs text-slate-500 text-center py-6">لا توجد عروض بيع واردة حتى الآن.</p>'
+                : state.sellRequests.map(s => `
+                    <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <strong class="text-xs font-black text-white block">${s.carModel} (${s.year}) — ${Number(s.mileage).toLocaleString()} كم</strong>
+                            <span class="text-[11px] text-slate-400">${s.name} (${s.phone}) • ${s.paint}</span>
+                            ${s.notes ? `<p class="text-[11px] text-slate-300 mt-1">${s.notes}</p>` : ''}
+                        </div>
+                        <a href="https://wa.me/${s.phone.replace(/\D/g, '').replace(/^0/, '213')}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">واتساب</a>
+                    </div>
+                `).join('');
+        }
+
+        function toggleAdminCarSold(id) {
+            const car = state.cars.find(c => c.id === id);
+            if (!car) return;
+            car.sold = !car.sold;
+            saveToStorage();
+            renderAdminLists();
+            renderHomePage();
+            renderCatalog();
+            showToast('تم تحديث حالة السيارة.', 'info');
+        }
+
+        function deleteAdminCar(id) {
+            state.cars = state.cars.filter(c => c.id !== id);
+            saveToStorage();
+            populateBrandSelectors();
+            renderAdminLists();
+            renderHomePage();
+            renderCatalog();
+            showToast('تم حذف السيارة من المخزون.', 'info');
+        }
+
+        // تخصيص الهوية والصور
+        function uploadBrandAsset(e, type) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                if (type === 'logo') state.brandSettings.logoBase64 = ev.target.result;
+                if (type === 'banner') state.brandSettings.bannerBase64 = ev.target.result;
+                saveToStorage();
+                applyBrandAssets();
+                showToast('تم تحديث الصورة بنجاح!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveBrandSettings() {
+            state.brandSettings.phone = document.getElementById('adminPhoneInput').value.trim() || '0558 93 43 92';
+            saveToStorage();
+            applyBrandAssets();
+            showToast('تم حفظ إعدادات الهوية بنجاح!', 'success');
+        }
+
+        function applyBrandAssets() {
+            const phone = state.brandSettings.phone;
+            const cleanWa = phone.replace(/\D/g, '').replace(/^0/, '213');
+            document.getElementById('topPhoneLink').href = `tel:${phone.replace(/\s/g, '')}`;
+            document.getElementById('topPhoneLink').querySelector('span').textContent = phone;
+            document.getElementById('headerWhatsappBtn').href = `https://wa.me/${cleanWa}`;
+            document.getElementById('aboutPhoneText').textContent = phone;
+            document.getElementById('aboutPhoneCard').href = `tel:${phone.replace(/\s/g, '')}`;
+            document.getElementById('aboutWhatsappCard').href = `https://wa.me/${cleanWa}`;
+
+            if (state.brandSettings.logoBase64) {
+                document.getElementById('headerLogoBox').innerHTML = `<img src="${state.brandSettings.logoBase64}" class="w-full h-full object-cover">`;
+                document.getElementById('aboutLogoContainer').innerHTML = `<img src="${state.brandSettings.logoBase64}" class="w-full h-full object-cover">`;
+            }
+            if (state.brandSettings.bannerBase64) {
+                document.getElementById('heroBannerImg').src = state.brandSettings.bannerBase64;
+                document.getElementById('aboutShowroomImg').src = state.brandSettings.bannerBase64;
+            }
+        }
+
+        // إعدادات Google Sheets
+        function saveGoogleWebhook() {
+            state.webhookUrl = document.getElementById('adminWebhookInput').value.trim();
+            localStorage.setItem('lasuisse_webhook_v2', state.webhookUrl);
+            updateWebhookBadge();
+            showToast(state.webhookUrl ? 'تم حفظ رابط Google Sheets بنجاح!' : 'تم مسح الرابط.', 'success');
+        }
+
+        function updateWebhookBadge() {
+            const badge = document.getElementById('sheetsBadgeStatus');
+            if (state.webhookUrl) {
+                badge.textContent = 'مربوط ومفعل';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            } else {
+                badge.textContent = 'غير مربوط';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-slate-300';
+            }
+        }
+
+        async function testGoogleSheetConnection() {
+            if (!state.webhookUrl) {
+                showToast('يرجى لصق رابط Web App أولاً ثم الضغط على حفظ وربط.', 'error');
+                return;
+            }
+            await sendPayloadToGoogleSheet(
+                'اختبار_الربط',
+                ['التاريخ', 'الحالة', 'المعرض'],
+                [new Date().toLocaleString('ar-DZ'), 'تم الربط بنجاح', 'معرض لاسويس للسيارات 39']
+            );
+            showToast('تم إرسال صف اختبار إلى Google Sheets! تحقق من ملفك الآن.', 'success');
+        }
+
+        function copyScriptToClipboard() {
+            const text = document.getElementById('gsCodeSnippet').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ كود Google Apps Script بنجاح!', 'success');
+            } catch (e) {
+                showToast('يرجى نسخ الكود يدوياً.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function exportCarsCSV() {
+            const headers = ['الماركة', 'الموديل', 'الحالة', 'السنة', 'السعر (مليون)', 'العداد', 'الوقود', 'علبة السرعة', 'حالة الطلاء', 'وضعية البيع'];
+            const rows = state.cars.map(c => [
+                c.brand, c.model, c.condition === 'new' ? 'جديدة' : 'مستعملة',
+                c.year, c.priceMillion, c.mileage, c.fuel, c.transmission,
+                `"${(c.paintCondition || '').replace(/"/g, '""')}"`,
+                c.sold ? 'مباعة' : 'متوفرة'
+            ]);
+            const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `مخزون_معرض_لاسويس_39.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // نظام الإشعارات العائمة
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-600 text-white border border-emerald-400/40',
+                error: 'bg-rose-600 text-white border border-rose-400/40',
+                info: 'bg-obsidian-800 text-gold-300 border border-gold-400/40'
+            };
+            el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all ${styles[type]}`;
+            el.innerHTML = `<i class="ph-fill ph-sparkle text-lg"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
