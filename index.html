@@ -2008,62 +2008,79 @@
             document.getElementById('adminCarPreviewBox').classList.add('hidden');
         }
 
-        function handleAdminAddCar(e) {
-            e.preventDefault();
-            const form = e.target;
-            const brand = form.brand.value.trim();
-            const model = form.model.value.trim();
-            const condition = form.condition.value;
-            const year = Number(form.year.value);
-            const priceMillion = Number(form.priceMillion.value);
-            const mileage = Number(form.mileage.value);
-            const fuel = form.fuel.value;
-            const transmission = form.transmission.value;
-            const engine = form.engine.value.trim();
-            const color = form.color.value.trim();
-            const paintCondition = form.paintCondition.value.trim();
-            const description = form.description.value.trim();
-            const urlVal = form.imageUrl.value.trim();
+       async function handleAdminAddCar(e) {
+    e.preventDefault();
+    const pass = prompt("أدخل كلمة مرور الإدارة لنشر السيارة:");
+    if (!pass) return;
 
-            const finalImg = tempCarBase64 || urlVal || `https://placehold.co/900x550/13151B/D4AF37?text=${encodeURIComponent(brand + ' ' + model)}`;
+    const form = e.target;
+    const brand = form.brand.value.trim();
+    const model = form.model.value.trim();
+    const condition = form.condition.value;
+    const year = Number(form.year.value);
+    const priceMillion = Number(form.priceMillion.value);
+    const mileage = Number(form.mileage.value);
+    const fuel = form.fuel.value;
+    const transmission = form.transmission.value;
+    const engine = form.engine.value.trim();
+    const color = form.color.value.trim();
+    const paintCondition = form.paintCondition.value.trim();
+    const description = form.description.value.trim();
+    const urlVal = form.imageUrl.value.trim();
 
-            const newCar = {
-                id: 'ls-' + Date.now(),
-                brand,
-                model,
-                condition,
-                year,
-                priceMillion,
-                mileage,
-                fuel,
-                transmission,
-                engine,
-                color,
-                paintCondition,
-                description,
-                sold: false,
-                images: [finalImg]
-            };
+    // ملاحظة: يُفضل استخدام رابط صورة (URL) لسرعة التحميل في الشيت
+    const finalImg = urlVal || tempCarBase64 || `https://placehold.co/900x550/13151B/D4AF37?text=${encodeURIComponent(brand + ' ' + model)}`;
+    const carId = 'ls-' + Date.now();
 
+    const newCar = {
+        id: carId,
+        brand,
+        model,
+        condition,
+        year,
+        priceMillion,
+        mileage,
+        fuel,
+        transmission,
+        engine,
+        color,
+        paintCondition,
+        description,
+        sold: false,
+        images: [finalImg]
+    };
+
+    try {
+        showToast('جاري حفظ السيارة في السيرفر...', 'info');
+        const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+                action: 'addCar',
+                password: pass,
+                sheet: 'المخزون',
+                headers: ['id', 'brand', 'model', 'condition', 'year', 'priceMillion', 'mileage', 'fuel', 'transmission', 'engine', 'color', 'paintCondition', 'description', 'image'],
+                row: [carId, brand, model, condition, year, priceMillion, mileage, fuel, transmission, engine, color, paintCondition, description, finalImg]
+            })
+        });
+        const result = await res.json();
+
+        if (result.status === 'ok') {
             state.cars.unshift(newCar);
             saveToStorage();
             populateBrandSelectors();
             renderHomePage();
             renderCatalog();
             renderAdminLists();
-
-            // إرسال البيانات النصية إلى Google Sheets
-            sendPayloadToGoogleSheet(
-                'المخزون',
-                ['التاريخ', 'الماركة', 'الموديل', 'الحالة', 'السنة', 'السعر (مليون)', 'العداد', 'الوقود', 'العلبة', 'الطلاء'],
-                [new Date().toLocaleString('ar-DZ'), brand, model, condition === 'new' ? 'جديدة' : 'مستعملة', year, priceMillion, mileage, fuel, transmission, paintCondition]
-            );
-
             form.reset();
             clearAdminCarPreview();
-            showToast(`تم نشر "${brand} ${model}" في معرض لاسويس بنجاح!`, 'success');
+            showToast(`تم نشر "${brand} ${model}" للجميع بنجاح!`, 'success');
+        } else {
+            alert('فشل النشر: ' + (result.msg || 'كلمة المرور غير صحيحة!'));
         }
-
+    } catch (err) {
+        alert('حدث خطأ في الاتصال بالسيرفر.');
+    }
+}
         function renderAdminLists() {
             document.getElementById('adminStockCount').textContent = state.cars.length;
             document.getElementById('adminReqCount').textContent = state.leads.length + state.sellRequests.length;
@@ -2338,6 +2355,140 @@ async function deleteCarFromSheet(carId, adminPassword) {
 
 window.addEventListener("DOMContentLoaded", loadCarsFromSheet);
 </script>
-</body>
+    <script>
+const SECURE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4tyHJkzn8TaR4I-uRjoNOEsVSKx-nWMhiWwLwCRT8pkStqDX1pUW_eOlh5MLQS4L7/exec";
+
+// 1. جلب السيارات من Google Sheets عند فتح الموقع
+async function loadCarsFromSheet() {
+  try {
+    const response = await fetch(SECURE_SCRIPT_URL);
+    const cars = await response.json();
+    if (Array.isArray(cars) && cars.length > 0) {
+      state.cars = cars.reverse().map(c => ({
+        ...c,
+        year: Number(c.year),
+        priceMillion: Number(c.priceMillion),
+        mileage: Number(c.mileage),
+        sold: false,
+        images: [c.image || `https://placehold.co/900x550/13151B/D4AF37?text=${encodeURIComponent(c.brand + ' ' + c.model)}`]
+      }));
+      if (typeof populateBrandSelectors === "function") populateBrandSelectors();
+      if (typeof renderHomePage === "function") renderHomePage();
+      if (typeof renderCatalog === "function") renderCatalog();
+      if (typeof renderAdminLists === "function") renderAdminLists();
+    }
+  } catch (error) {
+    console.error("خطأ في جلب السيارات:", error);
+  }
+}
+
+// 2. إضافة سيارة جديدة مع حماية كلمة مرور السيرفر
+window.handleAdminAddCar = async function(e) {
+  e.preventDefault();
+  const pass = prompt("أدخل كلمة مرور الإدارة لنشر السيارة:");
+  if (!pass) return;
+
+  const form = e.target;
+  const brand = form.brand.value.trim();
+  const model = form.model.value.trim();
+  const condition = form.condition.value;
+  const year = Number(form.year.value);
+  const priceMillion = Number(form.priceMillion.value);
+  const mileage = Number(form.mileage.value);
+  const fuel = form.fuel.value;
+  const transmission = form.transmission.value;
+  const engine = form.engine.value.trim();
+  const color = form.color.value.trim();
+  const paintCondition = form.paintCondition.value.trim();
+  const description = form.description.value.trim();
+  const urlVal = form.imageUrl.value.trim();
+
+  const finalImg = urlVal || (typeof tempCarBase64 !== "undefined" ? tempCarBase64 : "") || `https://placehold.co/900x550/13151B/D4AF37?text=${encodeURIComponent(brand + ' ' + model)}`;
+  const carId = 'ls-' + Date.now();
+
+  const newCar = {
+    id: carId,
+    brand,
+    model,
+    condition,
+    year,
+    priceMillion,
+    mileage,
+    fuel,
+    transmission,
+    engine,
+    color,
+    paintCondition,
+    description,
+    sold: false,
+    images: [finalImg]
+  };
+
+  try {
+    if (typeof showToast === "function") showToast('جاري حفظ السيارة في السيرفر...', 'info');
+    const res = await fetch(SECURE_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'addCar',
+        password: pass,
+        sheet: 'المخزون',
+        headers: ['id', 'brand', 'model', 'condition', 'year', 'priceMillion', 'mileage', 'fuel', 'transmission', 'engine', 'color', 'paintCondition', 'description', 'image'],
+        row: [carId, brand, model, condition, year, priceMillion, mileage, fuel, transmission, engine, color, paintCondition, description, finalImg]
+      })
+    });
+    const result = await res.json();
+
+    if (result.status === 'ok') {
+      state.cars.unshift(newCar);
+      if (typeof saveToStorage === "function") saveToStorage();
+      if (typeof populateBrandSelectors === "function") populateBrandSelectors();
+      if (typeof renderHomePage === "function") renderHomePage();
+      if (typeof renderCatalog === "function") renderCatalog();
+      if (typeof renderAdminLists === "function") renderAdminLists();
+      form.reset();
+      if (typeof clearAdminCarPreview === "function") clearAdminCarPreview();
+      if (typeof showToast === "function") showToast(`تم نشر "${brand} ${model}" للجميع بنجاح!`, 'success');
+    } else {
+      alert('فشل النشر: ' + (result.msg || 'كلمة المرور غير صحيحة!'));
+    }
+  } catch (err) {
+    alert('حدث خطأ في الاتصال بالسيرفر.');
+  }
+};
+
+// 3. حذف سيارة مع حماية كلمة مرور السيرفر
+window.deleteAdminCar = async function(id) {
+  const pass = prompt("أدخل كلمة مرور الإدارة لتأكيد حذف السيارة:");
+  if (!pass) return;
+
+  try {
+    const res = await fetch(SECURE_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'deleteCar',
+        password: pass,
+        id: id
+      })
+    });
+    const result = await res.json();
+
+    if (result.status === 'ok') {
+      state.cars = state.cars.filter(c => String(c.id) !== String(id));
+      if (typeof saveToStorage === "function") saveToStorage();
+      if (typeof populateBrandSelectors === "function") populateBrandSelectors();
+      if (typeof renderAdminLists === "function") renderAdminLists();
+      if (typeof renderHomePage === "function") renderHomePage();
+      if (typeof renderCatalog === "function") renderCatalog();
+      if (typeof showToast === "function") showToast('تم حذف السيارة من السيرفر والموقع بنجاح.', 'info');
+    } else {
+      alert('فشل الحذف: ' + (result.msg || 'كلمة المرور غير صحيحة!'));
+    }
+  } catch (err) {
+    alert('تعذر الاتصال بالسيرفر للحذف.');
+  }
+};
+
+window.addEventListener("DOMContentLoaded", loadCarsFromSheet);
+</script>
 </body>
 </html>
