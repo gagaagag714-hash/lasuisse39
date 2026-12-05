@@ -2269,5 +2269,75 @@
             }, 3500);
         }
     </script>
+    <script>
+const SCRIPT_URL = "ضع_رابط_APPS_SCRIPT_الخاص_بك_هنا";
+
+// جلب السيارات الحقيقية من Google Sheets عند فتح الموقع
+async function loadCarsFromSheet() {
+  try {
+    const response = await fetch(SCRIPT_URL);
+    const cars = await response.json();
+    if (Array.isArray(cars) && cars.length > 0) {
+      if (typeof renderCars === "function") renderCars(cars);
+    }
+  } catch (error) {
+    console.error("خطأ في جلب السيارات:", error);
+  }
+}
+
+// إضافة سيارة جديدة إلى Google Sheets (محمية بكلمة المرور)
+async function addCarToSheet(carData, adminPassword) {
+  const payload = {
+    action: "addCar",
+    password: adminPassword,
+    sheet: "المخزون",
+    headers: ["id", "brand", "model", "year", "price", "condition", "mileage", "image"],
+    row: [
+      Date.now(),
+      carData.brand,
+      carData.model,
+      carData.year,
+      carData.price,
+      carData.condition,
+      carData.mileage,
+      carData.image
+    ]
+  };
+
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+  const result = await res.json();
+  if (result.status === "ok") {
+    alert("تمت إضافة السيارة ونشرها للجميع بنجاح!");
+    loadCarsFromSheet();
+  } else {
+    alert("فشل الإضافة: " + result.msg);
+  }
+}
+
+// حذف سيارة من Google Sheets (محمية بكلمة المرور)
+async function deleteCarFromSheet(carId, adminPassword) {
+  const res = await fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "deleteCar",
+      password: adminPassword,
+      id: carId
+    })
+  });
+  const result = await res.json();
+  if (result.status === "ok") {
+    alert("تم حذف السيارة من الموقع!");
+    loadCarsFromSheet();
+  } else {
+    alert("فشل الحذف: " + result.msg);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", loadCarsFromSheet);
+</script>
+</body>
 </body>
 </html>
