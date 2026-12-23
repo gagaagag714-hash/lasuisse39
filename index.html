@@ -1,918 +1,357 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>معرض لاسويس للسيارات | Showroom La Suisse 39 - ولاية الوادي</title>
+    <title>معرض لاسويس للسيارات | Showroom La Suisse 39</title>
     <link rel="icon" href="https://i.ibb.co/nstKpnk5/769033512-1374800254742245-1930180457662399302-n.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- مكتبات الحركة السينمائية GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
-                borderRadius: {
-                    none: '0px',
-                    DEFAULT: '2px',
-                    sm: '2px',
-                    md: '2px',
-                    lg: '2px',
-                    xl: '2px',
-                    '2xl': '2px',
-                    '3xl': '2px',
-                    full: '50%',
-                },
                 extend: {
                     fontFamily: {
-                        sans: ['Cairo', 'Arial', 'Helvetica', 'sans-serif'],
+                        sans: ['Cairo', 'sans-serif'],
+                        display: ['Oswald', 'Cairo', 'sans-serif'],
                     },
                     colors: {
-                        ferrari: {
-                            red: '#DA291C',
-                            darkRed: '#B01E0A',
-                            deepRed: '#9D2211',
-                            yellow: '#FFF200',
-                            modena: '#F6E500',
-                            black: '#000000',
-                            surface: '#303030',
-                            white: '#FFFFFF',
-                            text: '#181818',
-                            gray60: '#666666',
-                            gray50: '#8F8F8F',
-                            gray55: '#969696',
-                            border: '#D2D2D2',
-                            linkHover: '#3860BE',
-                            tealHover: '#1EAEDB',
-                        }
+                        accent: '#E04F33', // نفس اللون البرتقالي/الأحمر الرياضي في الفيديو
+                        darkbg: '#161616',
+                        lightbg: '#F4F4F4',
                     }
                 }
             }
         }
     </script>
     <style>
-        :root {
-            --f-color-accent-100: #DA291C;
-            --f-color-accent-90: #B01E0A;
-            --f-color-ui-0: #FFFFFF;
-            --f-color-ui-20: #D2D2D2;
-            --f-color-ui-90: #303030;
-            --f-color-overlay-darker: hsla(0, 0%, 7%, 0.8);
-        }
-
-        body {
-            background-color: #FFFFFF;
-            color: #181818;
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #161616;
+            color: #111111;
             overflow-x: hidden;
-            font-weight: 400;
+            font-family: 'Cairo', sans-serif;
         }
 
-        /* تسميات تحريرية متباعدة (Body-Font style) */
-        .editorial-label {
-            font-size: 11px;
-            font-weight: 400;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            line-height: 1.27;
+        /* النص العملاق خلف السيارة */
+        .hero-big-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(4.5rem, 15vw, 15rem);
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+            color: #D8CEB8; /* ذهبي/كريمي هادئ مثل Argon 18 */
+            white-space: nowrap;
+            user-select: none;
         }
 
-        /* زر Ferrari الأساسي الأبيض */
-        .btn-ferrari-white {
-            background-color: #FFFFFF;
-            color: #000000;
-            border: 1px solid #000000;
-            border-radius: 2px;
-            padding: 12px 20px;
-            font-size: 15px;
-            font-weight: 500;
-            letter-spacing: 0.8px;
-            transition: all 0.2s ease;
-        }
-        .btn-ferrari-white:hover {
-            background-color: #1EAEDB;
-            color: #FFFFFF;
-            border-color: #1EAEDB;
-            opacity: 0.9;
+        /* النصوص الجانبية العمودية (2026 / 39) */
+        .vertical-stamp {
+            writing-mode: vertical-rl;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.25);
+            user-select: none;
         }
 
-        /* زر Ferrari الأحمر الجراحي (يُستخدم بندرة) */
-        .btn-ferrari-red {
-            background-color: #DA291C;
-            color: #FFFFFF;
-            border: 1px solid #DA291C;
-            border-radius: 2px;
-            padding: 12px 22px;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            transition: background-color 0.2s ease;
-        }
-        .btn-ferrari-red:hover {
-            background-color: #B01E0A;
-            border-color: #B01E0A;
+        /* السيارة المتحركة التي تنتقل من الهيرو إلى قسم المواصفات */
+        #flying-car {
+            will-change: transform;
+            transform-origin: center center;
+            filter: drop-shadow(0 28px 35px rgba(0, 0, 0, 0.55));
         }
 
-        /* زر شبح أبيض على الخلفية السوداء */
-        .btn-ferrari-ghost {
-            background-color: transparent;
-            color: #FFFFFF;
-            border: 1px solid #FFFFFF;
-            border-radius: 2px;
-            padding: 12px 22px;
-            font-size: 15px;
-            font-weight: 500;
-            letter-spacing: 0.8px;
-            transition: all 0.2s ease;
+        /* خط أنيق للجدول */
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            font-size: 14px;
         }
-        .btn-ferrari-ghost:hover {
-            background-color: #FFFFFF;
-            color: #000000;
-        }
-
-        .car-slide-enter {
-            animation: slideFade 0.5s ease;
-        }
-        @keyframes slideFade {
-            from { opacity: 0; transform: translateX(18px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .page-view {
-            animation: pageIn 0.35s ease;
-        }
-        @keyframes pageIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #000000; }
-        ::-webkit-scrollbar-thumb { background: #666666; }
-        ::-webkit-scrollbar-thumb:hover { background: #DA291C; }
     </style>
 </head>
-<body class="font-sans antialiased flex flex-col min-h-screen bg-white text-ferrari-text">
-
-    <!-- حاوية الإشعارات -->
-    <div id="toastContainer" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<body>
 
     <!-- ================================================================= -->
-    <!-- الهيدر: شعار مركزي عائم على خلفية سوداء مطلقة + قائمة أفقية أسفله  -->
+    <!-- الشريط العلوي (يتغير لونه أثناء التمرير)                           -->
     <!-- ================================================================= -->
-    <header class="bg-black text-white border-b border-white/15">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
-            <!-- الصف العلوي: الشعار المركزي -->
-            <div class="flex items-center justify-between pt-5 pb-3 relative">
-                <div class="flex items-center gap-3">
-                    <button onclick="navigateTo('admin')" data-nav="admin" class="editorial-label text-ferrari-gray55 hover:text-white transition hidden sm:inline-flex items-center gap-1.5">
-                        <i class="ph ph-sliders text-sm"></i>
-                        <span>الإدارة</span>
-                    </button>
-                </div>
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black/80 backdrop-blur-md text-white border-b border-white/10">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between">
+            <!-- الشعار -->
+            <a href="#hero-stage" class="flex items-center gap-3">
+                <img src="https://i.ibb.co/nstKpnk5/769033512-1374800254742245-1930180457662399302-n.jpg" class="w-9 h-9 object-cover border border-white/20" />
+                <span class="font-display font-bold text-lg tracking-wider uppercase">LA SUISSE 39</span>
+            </a>
 
-                <!-- الشعار المركزي -->
-                <div onclick="navigateTo('home')" class="flex flex-col items-center cursor-pointer group mx-auto">
-                    <img src="https://i.ibb.co/nstKpnk5/769033512-1374800254742245-1930180457662399302-n.jpg" alt="Showroom La Suisse 39" class="w-11 h-11 object-cover border border-white/25 mb-1.5" />
-                    <span class="text-[11px] tracking-[2px] text-white/90 font-medium uppercase">LA SUISSE 39</span>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <a href="https://wa.me/213558934392" target="_blank" rel="noopener noreferrer" class="btn-ferrari-red !py-2 !px-4 !text-[12px] hidden sm:inline-flex items-center gap-1.5">
-                        <i class="ph-fill ph-whatsapp-logo text-sm"></i>
-                        <span>واتساب</span>
-                    </a>
-                    <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden w-10 h-10 border border-white/30 flex items-center justify-center text-white">
-                        <i class="ph ph-list text-xl"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- الصف السفلي: روابط التنقل التحريرية -->
-            <nav class="hidden lg:flex items-center justify-center gap-10 pb-4 pt-1 border-t border-white/10">
-                <button onclick="navigateTo('home')" data-nav="home" class="nav-link text-[13px] font-semibold tracking-[0.13px] text-white/75 hover:text-white transition">الرئيسية</button>
-                <button onclick="navigateTo('catalog')" data-nav="catalog" class="nav-link text-[13px] font-semibold tracking-[0.13px] text-white/75 hover:text-white transition flex items-center gap-2">
-                    <span>الكتالوج</span>
-                    <span id="navCarsCount" class="editorial-label text-ferrari-yellow">0</span>
-                </button>
-                <button onclick="navigateTo('sell')" data-nav="sell" class="nav-link text-[13px] font-semibold tracking-[0.13px] text-white/75 hover:text-white transition">بيع أو استبدال</button>
-                <button onclick="navigateTo('about')" data-nav="about" class="nav-link text-[13px] font-semibold tracking-[0.13px] text-white/75 hover:text-white transition">الموقع والتواصل</button>
+            <!-- الروابط -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-bold tracking-wide">
+                <a href="#hero-stage" class="hover:text-accent transition">الرئيسية</a>
+                <a href="#specs-stage" class="hover:text-accent transition">المواصفات</a>
+                <a href="#catalog-stage" class="hover:text-accent transition">المعرض</a>
+                <a href="#contact-stage" class="hover:text-accent transition">الموقع والتواصل</a>
             </nav>
-        </div>
 
-        <!-- قائمة الهاتف -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-ferrari-surface border-t border-white/15 px-4 py-4 space-y-2">
-            <button onclick="navigateTo('home'); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full text-right px-3 py-2.5 text-[13px] font-semibold text-white border-b border-white/10">الرئيسية</button>
-            <button onclick="navigateTo('catalog'); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full text-right px-3 py-2.5 text-[13px] font-semibold text-white border-b border-white/10">معرض السيارات (الكتالوج)</button>
-            <button onclick="navigateTo('sell'); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full text-right px-3 py-2.5 text-[13px] font-semibold text-white border-b border-white/10">بع أو استبدل سيارتك</button>
-            <button onclick="navigateTo('about'); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full text-right px-3 py-2.5 text-[13px] font-semibold text-white border-b border-white/10">الموقع والتواصل بالوادي</button>
-            <button onclick="navigateTo('admin'); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full text-right px-3 py-2.5 text-[13px] font-bold bg-ferrari-red text-white mt-2">لوحة تحكم الإدارة</button>
+            <!-- زر التواصل الرئيسي -->
+            <a href="https://wa.me/213558934392" target="_blank" class="bg-accent hover:bg-[#c94127] text-white text-xs font-bold px-5 py-2.5 transition">
+                تواصل معنا
+            </a>
         </div>
     </header>
 
-    <main class="flex-1">
+    <!-- ================================================================= -->
+    <!-- المرحلة 1 + 2: مسرح الحركة (Dark Hero -> White Specs Transition)  -->
+    <!-- ================================================================= -->
+    <div id="scrolly-wrapper" class="relative bg-darkbg">
 
-        <!-- ================================================================= -->
-        <!-- 1. الصفحة الرئيسية: إيقاع أسود سينمائي ↔ أبيض تحريري               -->
-        <!-- ================================================================= -->
-        <section id="view-home" class="page-view">
+        <!-- السيارة التي تطير وتصغر أثناء النزول (تظهر في المنتصف ثم تذهب للجانب) -->
+        <div class="fixed inset-0 pointer-events-none z-20 flex items-center justify-center" id="flying-car-layer">
+            <img id="flying-car"
+                 src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=90"
+                 alt="معرض لاسويس للسيارات"
+                 class="w-[85vw] max-w-[780px] object-contain" />
+        </div>
 
-            <!-- قسم 1 (أسود مطلق): الهيرو السينمائي -->
-            <div class="relative bg-black text-white min-h-[82vh] flex items-end overflow-hidden">
-                <video class="absolute inset-0 w-full h-full object-cover opacity-65" autoplay loop muted playsinline>
-                    <source src="https://res.cloudinary.com/qkwayoid/video/upload/v1797771237/download.mp4" type="video/mp4" />
-                </video>
-                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.6) 100%);"></div>
+        <!-- الشاشة الأولى: الهيرو الداكن -->
+        <section id="hero-stage" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-16">
+            <!-- الأرقام الجانبية العمودية مثل 2017 / 2018 في الفيديو -->
+            <div class="vertical-stamp hidden sm:block absolute left-8 top-1/2 -translate-y-1/2">2026</div>
+            <div class="vertical-stamp hidden sm:block absolute right-8 top-1/2 -translate-y-1/2">39</div>
 
-                <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-12 pb-16 pt-32">
-                    <div class="max-w-xl space-y-4">
-                        <span class="editorial-label text-ferrari-gray55 block">SHOWROOM LA SUISSE 39 • ولاية الوادي</span>
-                        <h2 class="text-3xl sm:text-4xl font-medium text-white leading-[1.2]">
-                            الدقة السويسرية في اختيار سيارتك القادمة.
-                        </h2>
-                        <p class="text-[14px] text-white/80 leading-[1.5]">
-                            سيارات جديدة (0 كم) ومستعملة مفحوصة بدقة عالية، مع خدمة التبديل الفوري (Reprise) ووثائق مضمونة في ولاية الوادي.
-                        </p>
-                        <div class="flex flex-wrap items-center gap-4 pt-3">
-                            <button onclick="navigateTo('catalog')" class="btn-ferrari-ghost">
-                                استكشف المعرض
-                            </button>
-                            <button onclick="navigateTo('sell')" class="text-[13px] font-medium text-white underline underline-offset-4 hover:text-ferrari-yellow transition">
-                                بدّل سيارتك (Reprise)
-                            </button>
-                        </div>
+            <!-- الاسم العملاق خلف السيارة -->
+            <h1 id="hero-title" class="hero-big-text uppercase text-center z-10 -mt-10 sm:-mt-20">
+                LA SUISSE 39
+            </h1>
+
+            <!-- زر السهم للنزول في الأسفل -->
+            <a href="#specs-stage" class="absolute bottom-10 z-30 flex flex-col items-center gap-2 group cursor-pointer">
+                <span class="text-[11px] font-bold tracking-widest text-white/60 uppercase">اكتشف السيارة</span>
+                <div class="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center group-hover:translate-y-1 transition">
+                    <i class="ph-bold ph-caret-down"></i>
+                </div>
+            </a>
+        </section>
+
+        <!-- الشاشة الثانية: قسم المواصفات (خلفية تتحول إلى أبيض نقي) -->
+        <section id="specs-stage" class="relative min-h-screen flex items-center py-24 px-5 sm:px-10 z-30">
+            <div class="max-w-[1320px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- عمود المعلومات والمواصفات (على اليمين في العربية) -->
+                <div id="specs-content" class="lg:col-span-5 space-y-5 bg-white/90 lg:bg-transparent p-6 lg:p-0 opacity-0 translate-y-10">
+                    <span class="text-xs font-extrabold tracking-widest text-accent uppercase block">LATEST ARRIVAL • متوفرة الآن</span>
+                    <h2 id="spec-title" class="font-display text-4xl sm:text-5xl font-bold text-[#111111] uppercase tracking-tight">
+                        GOLF 8 R-LINE
+                    </h2>
+                    <p id="spec-desc" class="text-sm text-neutral-600 leading-relaxed">
+                        سيارة مفحوصة بدقة في معرض لاسويس للسيارات بالوادي. حالة الوكالة، سقف بانورامي، إضاءة محيطية، وضمان كامل للوثائق.
+                    </p>
+
+                    <!-- جدول المواصفات النظيف -->
+                    <div class="pt-3 border-t border-black/15">
+                        <div class="spec-row"><span class="text-neutral-500">الموديل / السنة</span><strong id="spec-year">2022</strong></div>
+                        <div class="spec-row"><span class="text-neutral-500">المسافة المقطوعة</span><strong id="spec-km">44,000 كم</strong></div>
+                        <div class="spec-row"><span class="text-neutral-500">المحرك / الوقود</span><strong id="spec-fuel">2.0 TDI ديزل</strong></div>
+                        <div class="spec-row"><span class="text-neutral-500">علبة السرعة</span><strong id="spec-trans">أوتوماتيك DSG7</strong></div>
+                        <div class="spec-row border-b-0"><span class="text-neutral-500">السعر</span><strong id="spec-price" class="text-accent text-lg">565 مليون</strong></div>
+                    </div>
+
+                    <div class="pt-4">
+                        <a href="https://wa.me/213558934392" target="_blank" class="inline-flex items-center gap-2 bg-accent hover:bg-[#c94127] text-white font-bold text-xs px-8 py-4 transition">
+                            <span>احجز موعد معاينة</span>
+                            <i class="ph-bold ph-arrow-left"></i>
+                        </a>
                     </div>
                 </div>
-            </div>
 
-            <!-- قسم 2 (أبيض نقي): مختارات المعرض التحريرية (Editorial Carousel) -->
-            <div class="bg-white py-20 border-b border-ferrari-border" id="editorialShowcase">
-                <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-                    <div class="flex items-end justify-between mb-10 pb-4 border-b border-ferrari-border">
-                        <div>
-                            <span class="editorial-label text-ferrari-gray50 block mb-1">FEATURED LINEUP</span>
-                            <h3 class="text-[26px] font-medium text-ferrari-text leading-[1.2]">مختارات الصالة</h3>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="prevShowcase()" class="w-11 h-11 border border-ferrari-text text-ferrari-text hover:bg-black hover:text-white flex items-center justify-center transition">
-                                <i class="ph ph-arrow-right"></i>
-                            </button>
-                            <button onclick="nextShowcase()" class="w-11 h-11 border border-ferrari-text text-ferrari-text hover:bg-black hover:text-white flex items-center justify-center transition">
-                                <i class="ph ph-arrow-left"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="showcaseDragZone" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center cursor-grab active:cursor-grabbing select-none">
-                        <div class="lg:col-span-7 car-slide-enter">
-                            <img id="showcaseImg" src="" alt="سيارة مميزة" class="w-full h-72 sm:h-[430px] object-cover pointer-events-none" />
-                        </div>
-                        <div class="lg:col-span-5 space-y-5 car-slide-enter">
-                            <span id="showcaseBadge" class="editorial-label text-ferrari-red font-bold block">01 • متوفرة الآن</span>
-                            <h4 id="showcaseTitle" class="text-[26px] font-medium text-ferrari-text leading-[1.2]"></h4>
-                            <p id="showcaseDesc" class="text-[14px] text-ferrari-gray60 leading-[1.5]"></p>
-                            <div class="flex items-baseline gap-4 pt-4 border-t border-ferrari-border">
-                                <span id="showcasePrice" class="text-2xl font-bold text-ferrari-text"></span>
-                                <span id="showcaseMeta" class="editorial-label text-ferrari-gray50"></span>
-                            </div>
-                            <div class="flex items-center gap-5 pt-2">
-                                <button id="showcaseDiscoverBtn" class="btn-ferrari-white">
-                                    اكتشف التفاصيل
-                                </button>
-                                <span class="editorial-label text-ferrari-gray50 hidden sm:inline">← اسحب للتبديل →</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="showcaseDots" class="flex items-center justify-center gap-2.5 mt-12"></div>
-                </div>
-            </div>
-
-            <!-- قسم 3 (أبيض تحريري): شبكة أحدث السيارات -->
-            <div class="bg-white py-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-                <div class="flex items-end justify-between gap-4 mb-10 pb-4 border-b border-ferrari-border">
-                    <div>
-                        <span class="editorial-label text-ferrari-gray50 block mb-1">LATEST ARRIVALS</span>
-                        <h3 class="text-[26px] font-medium text-ferrari-text leading-[1.2]">متوفرة الآن في الصالة</h3>
-                    </div>
-                    <button onclick="navigateTo('catalog')" class="text-[13px] font-semibold text-ferrari-text hover:text-ferrari-linkHover transition flex items-center gap-1.5">
-                        <span>عرض الكتالوج الكامل</span>
-                        <i class="ph ph-arrow-left"></i>
-                    </button>
-                </div>
-                <div id="featuredCarsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-            </div>
-
-            <!-- قسم 4 (سطح داكن #303030): ركائز الثقة بأسلوب مجلة فيراري -->
-            <div class="bg-ferrari-surface text-white py-20">
-                <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-                    <div class="border-t border-white/25 pt-5">
-                        <span class="editorial-label text-ferrari-gray55 block mb-3">01 / INSPECTION</span>
-                        <h4 class="font-medium text-[18px] mb-2 leading-[1.2]">شفافية 00 صبيغة</h4>
-                        <p class="text-[13px] text-white/75 leading-[1.5]">فحص دقيق لسماكة الطلاء والمحرك قبل كل عملية بيع.</p>
-                    </div>
-                    <div class="border-t border-white/25 pt-5">
-                        <span class="editorial-label text-ferrari-gray55 block mb-3">02 / TRADE-IN</span>
-                        <h4 class="font-medium text-[18px] mb-2 leading-[1.2]">استبدال فوري (Reprise)</h4>
-                        <p class="text-[13px] text-white/75 leading-[1.5]">قيّم سيارتك القديمة واستبدلها بسيارة أحدث في نفس اليوم.</p>
-                    </div>
-                    <div class="border-t border-white/25 pt-5">
-                        <span class="editorial-label text-ferrari-gray55 block mb-3">03 / DOCUMENTS</span>
-                        <h4 class="font-medium text-[18px] mb-2 leading-[1.2]">وثائق مضمونة</h4>
-                        <p class="text-[13px] text-white/75 leading-[1.5]">مراقبة إدارية صارمة للبطاقة الرمادية ومطابقة رقم الهيكل.</p>
-                    </div>
-                    <div class="border-t border-white/25 pt-5">
-                        <span class="editorial-label text-ferrari-gray55 block mb-3">04 / LOCATION</span>
-                        <h4 class="font-medium text-[18px] mb-2 leading-[1.2]">موقع استراتيجي بالوادي</h4>
-                        <p class="text-[13px] text-white/75 leading-[1.5]">استقبال احترافي للزوار من ولاية الوادي ومختلف الولايات.</p>
-                    </div>
-                </div>
+                <!-- مساحة فارغة على اليسار تستقر فيها السيارة الطائرة -->
+                <div class="lg:col-span-7 h-56 lg:h-[420px]"></div>
             </div>
         </section>
 
-        <!-- ================================================================= -->
-        <!-- 2. صفحة الكتالوج الكامل (Catalog View)                            -->
-        <!-- ================================================================= -->
-        <section id="view-catalog" class="page-view hidden bg-white">
-            <div class="bg-black text-white py-14">
-                <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                        <span class="editorial-label text-ferrari-gray55 block mb-2">INVENTORY</span>
-                        <h2 class="text-[26px] font-medium leading-[1.2]">معرض السيارات</h2>
-                    </div>
-                    <span class="editorial-label text-ferrari-gray55">المعروضة حالياً: <strong id="catalogCountLabel" class="text-white text-base font-bold mr-1">0</strong></span>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- المرحلة 3: شبكة السيارات النظيفة (Product Lineup Grid)            -->
+    <!-- ================================================================= -->
+    <section id="catalog-stage" class="relative z-30 bg-white py-24 px-5 sm:px-10 border-t border-neutral-200">
+        <div class="max-w-[1320px] mx-auto">
+            <div class="flex items-end justify-between mb-12 border-b border-neutral-200 pb-4">
+                <div>
+                    <span class="text-xs font-extrabold tracking-widest text-neutral-400 uppercase block mb-1">SHOWROOM LINEUP</span>
+                    <h3 class="text-3xl font-black text-[#111111]">السيارات المتوفرة</h3>
                 </div>
+                <span id="cars-count" class="text-xs font-bold text-neutral-500">عرض الكل ←</span>
             </div>
 
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <aside class="lg:col-span-3 bg-white border border-ferrari-border p-6 space-y-5 lg:sticky lg:top-8">
-                    <div class="flex items-center justify-between pb-3 border-b border-ferrari-border">
-                        <h3 class="text-[14px] font-bold text-ferrari-text">تصفية النتائج</h3>
-                        <button onclick="resetCatalogFilters()" class="editorial-label text-ferrari-red hover:underline">إعادة ضبط</button>
-                    </div>
-
-                    <input type="text" id="catSearch" oninput="renderCatalog()" placeholder="ابحث عن سيارة..." class="w-full px-3.5 py-2.5 bg-white border border-ferrari-border text-[13px] focus:outline-none focus:border-black" />
-
-                    <div class="grid grid-cols-3 border border-ferrari-border">
-                        <button type="button" onclick="setCatCondition('all')" data-catcond="all" class="cat-cond-btn py-2 text-[12px] font-bold bg-black text-white">الكل</button>
-                        <button type="button" onclick="setCatCondition('new')" data-catcond="new" class="cat-cond-btn py-2 text-[12px] font-bold text-ferrari-text border-r border-ferrari-border">جديدة</button>
-                        <button type="button" onclick="setCatCondition('used')" data-catcond="used" class="cat-cond-btn py-2 text-[12px] font-bold text-ferrari-text border-r border-ferrari-border">مستعملة</button>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-[12px] mb-2 font-bold">
-                            <span>الحد الأقصى للسعر</span>
-                            <span id="catPriceValueLabel" class="text-ferrari-text">بدون حد</span>
-                        </div>
-                        <input type="range" id="catMaxPrice" min="150" max="2000" step="25" value="2000" oninput="updatePriceSliderLabel(); renderCatalog()" class="w-full accent-ferrari-red" />
-                    </div>
-
-                    <select id="catBrand" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 bg-white border border-ferrari-border text-[12px] font-semibold">
-                        <option value="all">جميع الماركات</option>
-                    </select>
-
-                    <select id="catFuel" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 bg-white border border-ferrari-border text-[12px] font-semibold">
-                        <option value="all">كل أنواع الوقود</option>
-                        <option value="بنزين">بنزين</option>
-                        <option value="ديزل">ديزل</option>
-                        <option value="هجين">هجين</option>
-                    </select>
-
-                    <select id="catSort" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 bg-white border border-ferrari-border text-[12px] font-semibold">
-                        <option value="newest">الأحدث إضافة</option>
-                        <option value="price-asc">السعر: من الأقل للأعلى</option>
-                        <option value="price-desc">السعر: من الأعلى للأقل</option>
-                        <option value="year-desc">الأحدث صنعاً</option>
-                    </select>
-                </aside>
-
-                <div class="lg:col-span-9">
-                    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-                    <div id="catalogEmpty" class="hidden border border-ferrari-border p-14 text-center">
-                        <h4 class="font-medium text-ferrari-text mb-3">لا توجد سيارات مطابقة</h4>
-                        <button onclick="resetCatalogFilters()" class="btn-ferrari-white text-[13px]">عرض الكل</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- 3. صفحة تفاصيل السيارة                                             -->
-        <!-- ================================================================= -->
-        <section id="view-details" class="page-view hidden bg-white">
-            <div id="vehicleDetailsContainer"></div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- 4. صفحة بيع أو استبدال السيارة                                     -->
-        <!-- ================================================================= -->
-        <section id="view-sell" class="page-view hidden bg-white">
-            <div class="bg-black text-white py-14">
-                <div class="max-w-3xl mx-auto px-4 sm:px-6">
-                    <span class="editorial-label text-ferrari-gray55 block mb-2">REPRISE & ACHAT</span>
-                    <h2 class="text-[26px] font-medium leading-[1.2]">بيع أو استبدال سيارتك</h2>
-                </div>
-            </div>
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-                <div class="bg-white p-6 sm:p-10 border border-ferrari-border">
-                    <p class="text-[14px] text-ferrari-gray60 mb-8 leading-[1.5]">أرسل مواصفات سيارتك لتقييمها فوراً والتواصل معك عبر واتساب أو الهاتف.</p>
-
-                    <form onsubmit="submitSellRequest(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <input type="text" name="sellerName" required placeholder="الاسم الكامل *" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px] focus:outline-none focus:border-black" />
-                            <input type="tel" name="sellerPhone" required placeholder="رقم الهاتف (واتساب) *" dir="ltr" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px] text-right focus:outline-none focus:border-black" />
-                            <select name="dealType" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px] font-semibold">
-                                <option value="استبدال بسيارة من المعرض (Reprise)">استبدال بسيارة من المعرض (Reprise)</option>
-                                <option value="بيع مباشر للمعرض">بيع مباشر للمعرض</option>
-                            </select>
-                            <input type="text" name="wilaya" value="39 - الوادي" required class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px]" />
-                            <input type="text" name="carModel" required placeholder="الماركة والموديل (مثال: Golf 8) *" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px]" />
-                            <input type="number" name="carYear" required placeholder="سنة الصنع (مثال: 2022) *" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px]" />
-                            <input type="number" name="carMileage" required placeholder="المسافة المقطوعة (كم) *" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px]" />
-                            <select name="carPaint" class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px] font-semibold">
-                                <option value="00 صبيغة">00 صبيغة (طلاء أصلي)</option>
-                                <option value="روتوش خفيفة">روتوش خفيفة</option>
-                                <option value="قطعة أو قطعتين مصبوغة">قطعة أو قطعتين مصبوغة</option>
-                            </select>
-                        </div>
-                        <textarea name="notes" rows="3" placeholder="السعر المطلوب ومواصفات إضافية..." class="w-full px-4 py-3 bg-white border border-ferrari-border text-[13px]"></textarea>
-                        <button type="submit" class="w-full btn-ferrari-red">إرسال طلب التقييم الآن</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- 5. صفحة الموقع والتواصل                                            -->
-        <!-- ================================================================= -->
-        <section id="view-about" class="page-view hidden bg-white">
-            <div class="bg-black text-white py-14">
-                <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-                    <span class="editorial-label text-ferrari-gray55 block mb-2">CONTACT & SHOWROOM</span>
-                    <h2 class="text-[26px] font-medium leading-[1.2]">الموقع والتواصل</h2>
-                </div>
-            </div>
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                    <div class="lg:col-span-5 bg-white p-8 border border-ferrari-border space-y-6">
-                        <img src="https://i.ibb.co/nstKpnk5/769033512-1374800254742245-1930180457662399302-n.jpg" class="w-16 h-16 object-cover border border-ferrari-border" />
-                        <h3 class="text-[24px] font-medium text-ferrari-text leading-[1.2]">معرض لاسويس للسيارات 39</h3>
-                        <p class="text-[14px] text-ferrari-gray60 leading-[1.5]">وجهتكم الموثوقة في ولاية الوادي لبيع وشراء واستبدال السيارات الجديدة والمستعملة بأعلى معايير الفحص والمصداقية.</p>
-                        <div class="space-y-3 pt-2">
-                            <a href="tel:0558934392" class="flex items-center gap-3 p-3.5 border border-black text-black font-semibold text-[13px] hover:bg-black hover:text-white transition">
-                                <i class="ph-fill ph-phone-call text-base"></i>
-                                <span dir="ltr">0558 93 43 92</span>
-                            </a>
-                            <a href="https://wa.me/213558934392" target="_blank" class="flex items-center gap-3 p-3.5 btn-ferrari-red text-[13px]">
-                                <i class="ph-fill ph-whatsapp-logo text-base"></i>
-                                <span>مراسلة مباشرة عبر واتساب</span>
-                            </a>
-                            <a href="https://web.facebook.com/Chouroum.lasuisse39" target="_blank" class="flex items-center gap-3 p-3.5 border border-ferrari-border text-ferrari-text font-semibold text-[13px] hover:border-ferrari-linkHover hover:text-ferrari-linkHover transition">
-                                <i class="ph-fill ph-facebook-logo text-base"></i>
-                                <span>صفحة فيسبوك الرسمية</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7 border border-ferrari-border min-h-[420px]">
-                        <iframe
-                            title="موقع معرض لاسويس للسيارات بالوادي"
-                            src="https://maps.google.com/maps?q=33.3538447,6.8623741&hl=ar&z=16&output=embed"
-                            class="w-full h-full border-0 min-h-[420px]"
-                            loading="lazy">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- 6. لوحة الإدارة                                                     -->
-        <!-- ================================================================= -->
-        <section id="view-admin" class="page-view hidden bg-white">
-            <div class="bg-black text-white py-12">
-                <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-                    <h2 class="text-[24px] font-medium leading-[1.2]">لوحة تحكم المعرض (Google Sheets)</h2>
-                    <div class="flex gap-2">
-                        <button onclick="switchAdminTab('add')" class="admin-tab btn-ferrari-red !py-2 !px-4 !text-[12px]">+ إضافة سيارة</button>
-                        <button onclick="switchAdminTab('list')" class="admin-tab px-4 py-2 text-[12px] font-semibold border border-white/30 text-white">المخزون (<span id="adminStockCount">0</span>)</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-8">
-                <div id="admin-tab-add" class="bg-white p-6 sm:p-8 border border-ferrari-border">
-                    <form onsubmit="handleAdminAddCar(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <input type="text" name="brand" required placeholder="الماركة (مثال: Audi) *" class="px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                            <input type="text" name="model" required placeholder="الموديل (مثال: Q3 S-Line) *" class="px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                            <select name="condition" class="px-4 py-2.5 border border-ferrari-border text-[13px] font-semibold">
-                                <option value="new">جديدة (0 كم)</option>
-                                <option value="used">مستعملة</option>
-                            </select>
-                            <input type="number" name="year" required value="2025" placeholder="السنة" class="px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                            <input type="number" name="priceMillion" required placeholder="السعر (بالمليون سنتيم) *" class="px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                            <input type="number" name="mileage" required value="0" placeholder="العداد (كم)" class="px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                            <select name="fuel" class="px-4 py-2.5 border border-ferrari-border text-[13px] font-semibold">
-                                <option value="بنزين">بنزين</option>
-                                <option value="ديزل">ديزل</option>
-                                <option value="هجين">هجين</option>
-                            </select>
-                            <select name="transmission" class="px-4 py-2.5 border border-ferrari-border text-[13px] font-semibold">
-                                <option value="أوتوماتيك">أوتوماتيك</option>
-                                <option value="يدوي">يدوي</option>
-                            </select>
-                            <input type="text" name="engine" placeholder="المحرك" class="px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                        </div>
-                        <input type="text" name="paintCondition" value="00 صبيغة" placeholder="حالة الطلاء" class="w-full px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                        <input type="url" name="imageUrl" required placeholder="رابط صورة السيارة المباشر (https://i.ibb.co/...) *" class="w-full px-4 py-2.5 border border-ferrari-border text-[13px]" />
-                        <textarea name="description" rows="2" placeholder="الوصف والمواصفات..." class="w-full px-4 py-2.5 border border-ferrari-border text-[13px]"></textarea>
-                        <button type="submit" class="w-full btn-ferrari-red">حفظ ونشر السيارة للجميع</button>
-                    </form>
-                </div>
-
-                <div id="admin-tab-list" class="hidden space-y-3"></div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- التذييل (#303030 Dark Surface) -->
-    <footer class="bg-ferrari-surface text-ferrari-gray55 border-t border-white/10 py-10 mt-auto">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="editorial-label text-white/80">© 2026 SHOWROOM LA SUISSE 39 — ولاية الوادي، الجزائر</p>
-            <div class="flex items-center gap-6 editorial-label">
-                <button onclick="navigateTo('catalog')" class="hover:text-white transition">الكتالوج</button>
-                <button onclick="navigateTo('sell')" class="hover:text-white transition">استبدال</button>
-                <a href="tel:0558934392" dir="ltr" class="hover:text-white transition">0558 93 43 92</a>
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- تُحمّل السيارات تلقائياً من Google Sheets -->
             </div>
         </div>
-    </footer>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- المرحلة 4: الموقع والتواصل (El Oued)                              -->
+    <!-- ================================================================= -->
+    <section id="contact-stage" class="relative z-30 bg-[#161616] text-white py-20 px-5 sm:px-10">
+        <div class="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-5">
+                <span class="text-xs font-bold tracking-widest text-accent uppercase">EL OUED • ولاية الوادي</span>
+                <h3 class="text-3xl font-black">معرض لاسويس للسيارات 39</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed">
+                    بيع، شراء، واستبدال (Reprise) السيارات الجديدة والمستعملة بأعلى معايير الفحص والشفافية.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="tel:0558934392" class="px-6 py-3.5 bg-white text-black font-bold text-xs flex items-center gap-2 hover:bg-neutral-200 transition">
+                        <i class="ph-fill ph-phone-call text-base"></i>
+                        <span dir="ltr">0558 93 43 92</span>
+                    </a>
+                    <a href="https://wa.me/213558934392" target="_blank" class="px-6 py-3.5 bg-accent text-white font-bold text-xs flex items-center gap-2 hover:bg-[#c94127] transition">
+                        <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                        <span>واتساب مباشر</span>
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-7 h-80 border border-white/15">
+                <iframe
+                    src="https://maps.google.com/maps?q=33.3538447,6.8623741&hl=ar&z=16&output=embed"
+                    class="w-full h-full border-0"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
 
     <script>
         const SECURE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4tyHJkzn8TaR4I-uRjoNOEsVSKx-nWMhiWwLwCRT8pkStqDX1pUW_eOlh5MLQS4L7/exec";
 
-        const INITIAL_CARS = [
+        const DEFAULT_CARS = [
             {
-                id: 'ls-01',
-                brand: 'Showroom La Suisse',
-                model: 'Edition Spéciale 39',
-                condition: 'new',
-                year: 2026,
-                priceMillion: 650,
-                mileage: 0,
-                fuel: 'بنزين',
-                transmission: 'أوتوماتيك',
-                engine: 'Turbo',
-                paintCondition: 'جديدة 0 كم (ضمان كامل)',
-                sold: false,
-                images: ['https://i.ibb.co/Z1VY0hfL/a924629e9b768d71b8cf233539a249f2.jpg'],
-                description: 'سيارة مختارة بعناية من معرض لاسويس للسيارات بالوادي، متوفرة الآن للمعاينة المباشرة والاستبدال.'
+                id: 'ls-01', brand: 'Volkswagen', model: 'Golf 8 R-Line TDI', year: 2022,
+                priceMillion: 565, mileage: 44000, fuel: 'ديزل', transmission: 'أوتوماتيك',
+                image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=85'
             },
             {
-                id: 'ls-02',
-                brand: 'Volkswagen',
-                model: 'Golf 8 R-Line TDI',
-                condition: 'used',
-                year: 2022,
-                priceMillion: 565,
-                mileage: 44000,
-                fuel: 'ديزل',
-                transmission: 'أوتوماتيك',
-                engine: '2.0 TDI 150ch',
-                paintCondition: '00 صبيغة',
-                sold: false,
-                images: ['https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1100&q=85'],
-                description: 'سقف بانورامي، إضاءة محيطية، علبة سرعة DSG7 بحالة الوكالة.'
+                id: 'ls-02', brand: 'Hyundai', model: 'Tucson N-Line', year: 2025,
+                priceMillion: 670, mileage: 0, fuel: 'بنزين', transmission: 'أوتوماتيك',
+                image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=85'
             },
             {
-                id: 'ls-03',
-                brand: 'Hyundai',
-                model: 'Tucson N-Line',
-                condition: 'new',
-                year: 2025,
-                priceMillion: 670,
-                mileage: 0,
-                fuel: 'بنزين',
-                transmission: 'أوتوماتيك',
-                engine: '1.6 T-GDi',
-                paintCondition: '00 صبيغة (جديدة)',
-                sold: false,
-                images: ['https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1100&q=85'],
-                description: 'النسخة الرياضية N-Line، كاميرا 360، مقاعد جلد وألكانتارا.'
+                id: 'ls-03', brand: 'Showroom La Suisse', model: 'Edition Spéciale 39', year: 2026,
+                priceMillion: 650, mileage: 0, fuel: 'بنزين', transmission: 'أوتوماتيك',
+                image: 'https://i.ibb.co/Z1VY0hfL/a924629e9b768d71b8cf233539a249f2.jpg'
+            },
+            {
+                id: 'ls-04', brand: 'Audi', model: 'Q3 S-Line Sportback', year: 2024,
+                priceMillion: 820, mileage: 12000, fuel: 'ديزل', transmission: 'أوتوماتيك',
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85'
             }
         ];
 
-        let state = {
-            cars: [...INITIAL_CARS],
-            showcaseIndex: 0,
-            catCondition: 'all'
-        };
+        function renderCatalog(cars) {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = cars.map(c => `
+                <article class="group cursor-pointer">
+                    <div class="bg-[#F4F4F4] aspect-[4/3] overflow-hidden mb-3">
+                        <img src="${c.image}" alt="${c.model}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    </div>
+                    <h4 class="text-sm font-bold text-[#111111]">${c.brand} ${c.model}</h4>
+                    <p class="text-xs text-neutral-500 mt-0.5">${c.year} • ${Number(c.mileage || 0).toLocaleString()} كم</p>
+                    <p class="text-sm font-extrabold text-accent mt-1.5">${c.priceMillion} مليون سنتيم</p>
+                </article>
+            `).join('');
+        }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-            loadCarsFromSheet();
-            initDragSwipe();
-        });
-
-        async function loadCarsFromSheet() {
+        async function loadCars() {
+            renderCatalog(DEFAULT_CARS);
             try {
                 const res = await fetch(SECURE_SCRIPT_URL);
-                const cars = await res.json();
-                if (Array.isArray(cars) && cars.length > 0) {
-                    const sheetCars = cars.reverse().map(c => ({
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    const sheetCars = data.reverse().map(c => ({
                         ...c,
-                        year: Number(c.year) || 2025,
-                        priceMillion: Number(c.priceMillion) || 0,
-                        mileage: Number(c.mileage) || 0,
-                        sold: false,
-                        images: [c.image || 'https://i.ibb.co/Z1VY0hfL/a924629e9b768d71b8cf233539a249f2.jpg']
+                        image: c.image || DEFAULT_CARS[0].image
                     }));
-                    state.cars = [...sheetCars, ...INITIAL_CARS.slice(0, 1)];
-                    renderAll();
+                    renderCatalog([...sheetCars, ...DEFAULT_CARS.slice(0, 2)]);
                 }
             } catch (e) {
-                console.log('استخدام البيانات الافتراضية مؤقتاً');
+                console.log('استخدام البيانات الافتراضية');
             }
         }
 
-        function renderAll() {
-            document.getElementById('navCarsCount').textContent = state.cars.length;
-            document.getElementById('adminStockCount').textContent = state.cars.length;
-            populateBrands();
-            renderShowcase();
-            renderFeatured();
-            renderCatalog();
-            renderAdminList();
-        }
+        // تفعيل حركة الفيديو (Argon 18 Scroll Transition)
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCars();
+            gsap.registerPlugin(ScrollTrigger);
 
-        function navigateTo(page) {
-            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
-            document.getElementById(`view-${page}`).classList.remove('hidden');
-            document.querySelectorAll('.nav-link').forEach(b => {
-                if (b.dataset.nav === page) {
-                    b.classList.add('text-white');
-                    b.classList.remove('text-white/75');
-                } else {
-                    b.classList.remove('text-white');
-                    b.classList.add('text-white/75');
+            const isDesktop = window.innerWidth >= 1024;
+
+            // 1. تحويل الخلفية من الأسود إلى الأبيض النقي أثناء التمرير
+            gsap.to('#scrolly-wrapper', {
+                backgroundColor: '#FFFFFF',
+                scrollTrigger: {
+                    trigger: '#specs-stage',
+                    start: 'top 80%',
+                    end: 'top 25%',
+                    scrub: 1,
                 }
             });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
 
-        function renderShowcase() {
-            if (!state.cars.length) return;
-            const car = state.cars[state.showcaseIndex % state.cars.length];
-            const num = String((state.showcaseIndex % state.cars.length) + 1).padStart(2, '0');
-
-            document.getElementById('showcaseBadge').textContent = `${num} • ${car.condition === 'new' ? 'جديدة 0 كم' : 'مستعملة'}`;
-            document.getElementById('showcaseImg').src = car.images[0];
-            document.getElementById('showcaseTitle').textContent = `${car.brand} ${car.model}`;
-            document.getElementById('showcaseDesc').textContent = car.description || 'سيارة مفحوصة ومضمونة في معرض لاسويس 39.';
-            document.getElementById('showcasePrice').textContent = `${car.priceMillion} مليون`;
-            document.getElementById('showcaseMeta').textContent = `${car.year} • ${Number(car.mileage).toLocaleString()} كم`;
-            document.getElementById('showcaseDiscoverBtn').onclick = () => openVehiclePage(car.id);
-
-            const dots = document.getElementById('showcaseDots');
-            dots.innerHTML = state.cars.slice(0, 6).map((_, i) => `
-                <button onclick="state.showcaseIndex=${i}; renderShowcase()" class="w-2.5 h-2.5 rounded-full transition-all ${i === state.showcaseIndex % state.cars.length ? 'bg-ferrari-red' : 'bg-ferrari-border'}"></button>
-            `).join('');
-        }
-
-        function nextShowcase() {
-            state.showcaseIndex = (state.showcaseIndex + 1) % state.cars.length;
-            renderShowcase();
-        }
-        function prevShowcase() {
-            state.showcaseIndex = (state.showcaseIndex - 1 + state.cars.length) % state.cars.length;
-            renderShowcase();
-        }
-
-        function initDragSwipe() {
-            const zone = document.getElementById('showcaseDragZone');
-            let startX = 0;
-            zone.addEventListener('pointerdown', e => startX = e.clientX);
-            zone.addEventListener('pointerup', e => {
-                const diff = e.clientX - startX;
-                if (Math.abs(diff) > 50) {
-                    if (diff < 0) nextShowcase();
-                    else prevShowcase();
+            // 2. اختفاء النص العملاق خلف السيارة تدريجياً
+            gsap.to('#hero-title', {
+                opacity: 0,
+                y: -80,
+                scale: 0.9,
+                scrollTrigger: {
+                    trigger: '#specs-stage',
+                    start: 'top 90%',
+                    end: 'top 35%',
+                    scrub: 1,
                 }
             });
-        }
 
-        function buildCard(car) {
-            return `
-                <article onclick="openVehiclePage('${car.id}')" class="bg-white cursor-pointer group flex flex-col justify-between">
-                    <div>
-                        <div class="relative aspect-video overflow-hidden bg-black mb-3">
-                            <img src="${car.images[0]}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                        </div>
-                        <span class="editorial-label text-ferrari-gray50 block mb-1">${car.brand} • ${car.year}</span>
-                        <h4 class="text-[16px] font-bold text-ferrari-text leading-[1.3] group-hover:text-ferrari-linkHover transition">${car.model}</h4>
-                        <p class="text-[15px] font-medium text-ferrari-text mt-1">${car.priceMillion} مليون</p>
-                        <p class="editorial-label text-ferrari-gray50 mt-2 pt-2 border-t border-ferrari-border">${Number(car.mileage).toLocaleString()} كم • ${car.fuel}</p>
-                    </div>
-                </article>
-            `;
-        }
-
-        function renderFeatured() {
-            document.getElementById('featuredCarsGrid').innerHTML = state.cars.slice(0, 4).map(buildCard).join('');
-        }
-
-        function populateBrands() {
-            const brands = [...new Set(state.cars.map(c => c.brand))];
-            const sel = document.getElementById('catBrand');
-            sel.innerHTML = `<option value="all">جميع الماركات</option>` + brands.map(b => `<option value="${b}">${b}</option>`).join('');
-        }
-
-        function setCatCondition(cond) {
-            state.catCondition = cond;
-            document.querySelectorAll('.cat-cond-btn').forEach(b => {
-                b.className = b.dataset.catcond === cond
-                    ? 'cat-cond-btn py-2 text-[12px] font-bold bg-black text-white border-r border-ferrari-border first:border-r-0'
-                    : 'cat-cond-btn py-2 text-[12px] font-bold text-ferrari-text border-r border-ferrari-border first:border-r-0';
-            });
-            renderCatalog();
-        }
-
-        function updatePriceSliderLabel() {
-            const v = document.getElementById('catMaxPrice').value;
-            document.getElementById('catPriceValueLabel').textContent = v >= 2000 ? 'بدون حد' : `${v} مليون`;
-        }
-
-        function resetCatalogFilters() {
-            document.getElementById('catSearch').value = '';
-            document.getElementById('catBrand').value = 'all';
-            document.getElementById('catFuel').value = 'all';
-            document.getElementById('catMaxPrice').value = 2000;
-            updatePriceSliderLabel();
-            setCatCondition('all');
-        }
-
-        function renderCatalog() {
-            const q = document.getElementById('catSearch').value.trim().toLowerCase();
-            const b = document.getElementById('catBrand').value;
-            const f = document.getElementById('catFuel').value;
-            const max = Number(document.getElementById('catMaxPrice').value);
-            const sort = document.getElementById('catSort').value;
-
-            let list = state.cars.filter(c => {
-                if (state.catCondition !== 'all' && c.condition !== state.catCondition) return false;
-                if (b !== 'all' && c.brand !== b) return false;
-                if (f !== 'all' && c.fuel !== f) return false;
-                if (max < 2000 && c.priceMillion > max) return false;
-                if (q && !`${c.brand} ${c.model}`.toLowerCase().includes(q)) return false;
-                return true;
-            });
-
-            if (sort === 'price-asc') list.sort((a, b) => a.priceMillion - b.priceMillion);
-            if (sort === 'price-desc') list.sort((a, b) => b.priceMillion - a.priceMillion);
-            if (sort === 'year-desc') list.sort((a, b) => b.year - a.year);
-
-            document.getElementById('catalogCountLabel').textContent = list.length;
-            const grid = document.getElementById('catalogGrid');
-            const empty = document.getElementById('catalogEmpty');
-            if (!list.length) {
-                grid.innerHTML = '';
-                empty.classList.remove('hidden');
-            } else {
-                empty.classList.add('hidden');
-                grid.innerHTML = list.map(buildCard).join('');
-            }
-        }
-
-        function openVehiclePage(id) {
-            const car = state.cars.find(c => String(c.id) === String(id));
-            if (!car) return;
-            const waText = encodeURIComponent(`السلام عليكم معرض لاسويس 39، أستفسر حول سيارة ${car.brand} ${car.model} (${car.year}) بسعر ${car.priceMillion} مليون.`);
-
-            document.getElementById('vehicleDetailsContainer').innerHTML = `
-                <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12">
-                    <button onclick="navigateTo('catalog')" class="mb-8 editorial-label text-ferrari-text hover:text-ferrari-linkHover flex items-center gap-2">
-                        <i class="ph ph-arrow-right"></i> العودة إلى الكتالوج
-                    </button>
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                        <div class="lg:col-span-7">
-                            <img src="${car.images[0]}" class="w-full h-72 sm:h-[460px] object-cover" />
-                        </div>
-                        <div class="lg:col-span-5 bg-white p-8 border border-ferrari-border space-y-6">
-                            <div>
-                                <span class="editorial-label text-ferrari-gray50 block mb-1">${car.brand} • ${car.year}</span>
-                                <h2 class="text-[26px] font-medium text-ferrari-text leading-[1.2]">${car.model}</h2>
-                                <p class="text-2xl font-bold text-ferrari-text mt-4 pt-4 border-t border-ferrari-border">${car.priceMillion} مليون سنتيم</p>
-                            </div>
-                            <p class="text-[14px] text-ferrari-gray60 leading-[1.5]">${car.description || ''}</p>
-                            <div class="grid grid-cols-2 border border-ferrari-border text-xs">
-                                <div class="p-4 border-b border-l border-ferrari-border"><span class="editorial-label text-ferrari-gray50 block mb-1">العداد</span><strong class="text-sm font-bold">${Number(car.mileage).toLocaleString()} كم</strong></div>
-                                <div class="p-4 border-b border-ferrari-border"><span class="editorial-label text-ferrari-gray50 block mb-1">الوقود</span><strong class="text-sm font-bold">${car.fuel}</strong></div>
-                                <div class="p-4 border-l border-ferrari-border"><span class="editorial-label text-ferrari-gray50 block mb-1">علبة السرعة</span><strong class="text-sm font-bold">${car.transmission}</strong></div>
-                                <div class="p-4"><span class="editorial-label text-ferrari-gray50 block mb-1">الطلاء</span><strong class="text-sm font-bold">${car.paintCondition || '00 صبيغة'}</strong></div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3 pt-2">
-                                <a href="https://wa.me/213558934392?text=${waText}" target="_blank" class="btn-ferrari-red text-center flex items-center justify-center gap-2">
-                                    <i class="ph-fill ph-whatsapp-logo text-base"></i> واتساب
-                                </a>
-                                <a href="tel:0558934392" class="btn-ferrari-white text-center flex items-center justify-center gap-2">
-                                    <i class="ph-fill ph-phone-call text-base"></i> اتصال
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            navigateTo('details');
-        }
-
-        async function submitSellRequest(e) {
-            e.preventDefault();
-            const f = e.target;
-            const payload = {
-                sheet: 'عروض_البيع_والاستبدال',
-                headers: ['التاريخ', 'الاسم', 'الهاتف', 'العملية', 'الولاية', 'السيارة', 'السنة', 'العداد', 'الطلاء', 'ملاحظات'],
-                row: [new Date().toLocaleString('ar-DZ'), f.sellerName.value, f.sellerPhone.value, f.dealType.value, f.wilaya.value, f.carModel.value, f.carYear.value, f.carMileage.value, f.carPaint.value, f.notes.value]
-            };
-            await fetch(SECURE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
-            f.reset();
-            showToast('تم إرسال طلب التقييم بنجاح!');
-        }
-
-        function switchAdminTab(tab) {
-            document.getElementById('admin-tab-add').classList.toggle('hidden', tab !== 'add');
-            document.getElementById('admin-tab-list').classList.toggle('hidden', tab !== 'list');
-        }
-
-        async function handleAdminAddCar(e) {
-            e.preventDefault();
-            const pass = prompt('أدخل كلمة مرور الإدارة:');
-            if (!pass) return;
-            const f = e.target;
-            const carId = 'ls-' + Date.now();
-            const payload = {
-                action: 'addCar',
-                password: pass,
-                sheet: 'المخزون',
-                headers: ['id', 'brand', 'model', 'condition', 'year', 'priceMillion', 'mileage', 'fuel', 'transmission', 'engine', 'color', 'paintCondition', 'description', 'image'],
-                row: [carId, f.brand.value, f.model.value, f.condition.value, Number(f.year.value), Number(f.priceMillion.value), Number(f.mileage.value), f.fuel.value, f.transmission.value, f.engine.value, '', f.paintCondition.value, f.description.value, f.imageUrl.value]
-            };
-            try {
-                const res = await fetch(SECURE_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
-                const result = await res.json();
-                if (result.status === 'ok') {
-                    showToast('تمت إضافة السيارة ونشرها!');
-                    f.reset();
-                    loadCarsFromSheet();
-                } else {
-                    alert(result.msg || 'كلمة المرور غير صحيحة');
+            // 3. حركة السيارة الطائرة: تصغر وتنزاح لتستقر بجانب المواصفات
+            gsap.to('#flying-car', {
+                scale: isDesktop ? 0.72 : 0.65,
+                x: isDesktop ? '-20vw' : '0vw',
+                y: isDesktop ? '2vh' : '12vh',
+                filter: 'drop-shadow(0 18px 25px rgba(0, 0, 0, 0.22))',
+                scrollTrigger: {
+                    trigger: '#specs-stage',
+                    start: 'top 95%',
+                    end: 'top 20%',
+                    scrub: 1,
                 }
-            } catch (err) {
-                alert('تعذر الاتصال بالسيرفر.');
-            }
-        }
+            });
 
-        function renderAdminList() {
-            document.getElementById('admin-tab-list').innerHTML = state.cars.map(c => `
-                <div class="bg-white p-4 border border-ferrari-border flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-4">
-                        <img src="${c.images[0]}" class="w-20 h-14 object-cover" />
-                        <div>
-                            <h4 class="text-sm font-bold text-ferrari-text">${c.brand} ${c.model} (${c.year})</h4>
-                            <p class="editorial-label text-ferrari-gray50 mt-1">${c.priceMillion} مليون</p>
-                        </div>
-                    </div>
-                    <button onclick="deleteCar('${c.id}')" class="px-4 py-2 border border-black text-black hover:bg-black hover:text-white text-[12px] font-bold transition">حذف</button>
-                </div>
-            `).join('');
-        }
+            // 4. إخفاء السيارة الطائرة عند الوصول إلى شبكة الكتالوج
+            gsap.to('#flying-car-layer', {
+                opacity: 0,
+                scrollTrigger: {
+                    trigger: '#catalog-stage',
+                    start: 'top 85%',
+                    end: 'top 55%',
+                    scrub: 1,
+                }
+            });
 
-        async function deleteCar(id) {
-            const pass = prompt('كلمة مرور الإدارة للحذف:');
-            if (!pass) return;
-            try {
-                const res = await fetch(SECURE_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'deleteCar', password: pass, id })
-                });
-                const result = await res.json();
-                if (result.status === 'ok') {
-                    state.cars = state.cars.filter(c => String(c.id) !== String(id));
-                    renderAll();
-                    showToast('تم الحذف بنجاح.');
-                } else alert(result.msg || 'خطأ في كلمة المرور');
-            } catch (e) {
-                alert('تعذر الحذف.');
-            }
-        }
-
-        function showToast(msg) {
-            const el = document.createElement('div');
-            el.className = 'bg-black text-white border-r-4 border-ferrari-red px-5 py-3 text-[12px] font-bold';
-            el.textContent = msg;
-            document.getElementById('toastContainer').appendChild(el);
-            setTimeout(() => el.remove(), 3200);
-        }
+            // 5. ظهور تفاصيل المواصفات بنعومة
+            gsap.to('#specs-content', {
+                opacity: 1,
+                y: 0,
+                scrollTrigger: {
+                    trigger: '#specs-stage',
+                    start: 'top 65%',
+                    end: 'top 25%',
+                    scrub: 1,
+                }
+            });
+        });
     </script>
 </body>
 </html>
